@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JEDEX Express — Gulf Delivery Platform</title>
+<meta name="description" content="JEDEX Express — a two-sided delivery platform connecting senders with a vetted fleet of captains across the Arabian Gulf.">
+<link rel="icon" href="assets/images/ic_app.png">
+
+<style>
+/* ============================================================
+   FONTS — the exact typefaces shipped inside the app
+   ============================================================ */
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins/Poppins-Black.ttf') format('truetype');font-weight:900;font-display:swap}
+
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'NotoAr';src:url('assets/fonts/NotoSansArabic/NotoSansArabic-Black.ttf') format('truetype');font-weight:900;font-display:swap}
+
+/* ============================================================
+   TOKENS — lifted from lib/core/utils/app_colors.dart
+   ============================================================ */
+:root{
+  --navy-950:#061422;
+  --navy-900:#0A1E33;
+  --navy-800:#0E2944;   /* BASE_COLOR */
+  --navy-700:#16385C;
+  --navy-600:#263E56;
+  --navy-500:#3E5369;
+
+  --red:#ED4445;        /* logo red */
+  --red-hot:#F73D17;    /* AppColors.RED */
+  --gold:#FFCA05;       /* AppColors.YALLOW */
+  --green:#0F993E;      /* AppColors.GREEN */
+  --blue:#0473C0;       /* AppColors.BLUE */
+
+  --paper:#FFFFFF;
+  --paper-2:#FAFAFA;
+  --paper-3:#F3F3F3;
+  --gray:#717171;
+  --gray-2:#8E8E8E;
+  --border:#DFE0DF;
+
+  --on-dark:#EAF0F7;
+  --on-dark-dim:#93A6BC;
+  --hair:rgba(255,255,255,.10);
+  --hair-strong:rgba(255,255,255,.18);
+
+  --font-en:'Poppins',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-ar:'NotoAr','Poppins',ui-sans-serif,system-ui,sans-serif;
+  --font:var(--font-en);
+
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1280px;
+  --r:20px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html[lang="ar"]{--font:var(--font-ar)}
+
+/* ============================================================
+   BILINGUAL SWITCH
+   ============================================================ */
+.l-en,.l-ar{display:contents}
+html[lang="en"] .l-ar{display:none}
+html[lang="ar"] .l-en{display:none}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--navy-950);
+  color:var(--on-dark);
+  line-height:1.62;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4{letter-spacing:0;line-height:1.3}
+p{margin:0}
+::selection{background:var(--red);color:#fff}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+section{position:relative}
+
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Long unbreakable technical tokens (package ids, plugin names,
+   invoice numbers) must never push the page wider on small screens. */
+.dl-meta b,.spec b,.pk span,.wb-row b,.cap p,.foot-bot span{overflow-wrap:anywhere}
+
+/* Screens are shown untouched; the fixed aspect box only keeps
+   captions on a common baseline (31 of 32 captures are 1018×1932). */
+.shots img,.rail img,.m-track img,.grid-all img{aspect-ratio:1018/1932;object-fit:contain}
+
+/* ============================================================
+   SHARED BITS
+   ============================================================ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--on-dark-dim);
+  padding:8px 16px;border:1px solid var(--hair);border-radius:99px;
+  background:rgba(255,255,255,.03);backdrop-filter:blur(8px);
+}
+html[lang="ar"] .eyebrow{letter-spacing:0;font-size:12px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--red);box-shadow:0 0 0 4px rgba(237,68,69,.18);flex:none}
+
+.eyebrow.on-light{color:var(--gray);border-color:var(--border);background:#fff}
+
+.sec-head{max-width:760px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head h2{font-size:clamp(30px,5vw,58px);margin:22px 0 18px}
+.sec-head p{color:var(--on-dark-dim);font-size:clamp(15px,1.5vw,18px);max-width:62ch}
+.light .sec-head p{color:var(--gray)}
+
+.hl{color:var(--red)}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  padding:16px 28px;border-radius:14px;font-weight:700;font-size:15px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+  will-change:transform;white-space:nowrap;
+}
+.btn svg{flex:none}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 12px 34px -10px rgba(237,68,69,.75)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 44px -12px rgba(237,68,69,.9)}
+.btn-ghost{border:1px solid var(--hair-strong);color:var(--on-dark);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.btn-ink{background:var(--navy-800);color:#fff;box-shadow:0 12px 34px -12px rgba(14,41,68,.6)}
+.btn-ink:hover{transform:translateY(-3px)}
+
+/* ============================================================
+   TOP PROGRESS + NAV
+   ============================================================ */
+#bar{position:fixed;inset-inline-start:0;top:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;z-index:120;transition:width .1s linear}
+html[dir="rtl"] #bar{background:linear-gradient(270deg,var(--red),var(--gold))}
+
+nav{
+  position:fixed;top:0;inset-inline:0;z-index:110;
+  display:flex;align-items:center;gap:18px;
+  padding:14px var(--pad);
+  transition:background .4s,backdrop-filter .4s,border-color .4s,padding .4s;
+  border-bottom:1px solid transparent;
+}
+nav.stuck{background:rgba(6,20,34,.82);backdrop-filter:blur(18px) saturate(150%);border-bottom-color:var(--hair);padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand svg{height:30px;width:auto;display:block}
+.nav-links{display:flex;gap:6px;margin-inline:auto;font-size:13.5px;font-weight:500}
+.nav-links a{padding:9px 14px;border-radius:10px;color:var(--on-dark-dim);transition:color .25s,background .25s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+@media (max-width:1080px){.nav-links{display:none}.brand{margin-inline-end:auto}}
+
+.lang{
+  display:inline-flex;align-items:center;border:1px solid var(--hair-strong);border-radius:99px;padding:3px;
+  background:rgba(255,255,255,.05);flex:none;
+}
+.lang button{padding:7px 15px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--on-dark-dim);transition:.25s}
+.lang button.on{background:#fff;color:var(--navy-800)}
+.nav-dl{flex:none;padding:12px 20px;font-size:13.5px;border-radius:12px}
+@media (max-width:620px){.nav-dl span.txt{display:none}.nav-dl{padding:12px}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100svh;display:flex;align-items:center;
+  padding:132px 0 80px;overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 78% 8%,rgba(237,68,69,.20),transparent 62%),
+    radial-gradient(900px 620px at 8% 92%,rgba(22,56,92,.75),transparent 65%),
+    linear-gradient(180deg,var(--navy-900) 0%,var(--navy-950) 100%);
+}
+/* blueprint route grid */
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--hair) 1px,transparent 1px),
+    linear-gradient(90deg,var(--hair) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(120% 90% at 50% 30%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%,#000 20%,transparent 78%);
+  opacity:.55;
+}
+/* cursor spotlight */
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(340px 340px at var(--mx,70%) var(--my,25%),rgba(237,68,69,.14),transparent 70%);
+  transition:background .2s linear;
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:118px}}
+
+.hero h1{font-size:clamp(42px,7.4vw,88px);line-height:.98;margin:26px 0 0}
+html[lang="ar"] .hero h1{line-height:1.2;font-size:clamp(38px,6.6vw,80px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
+.hero h1 .ln > i{display:block;font-style:normal;transform:translateY(105%);animation:rise .95s var(--ease) forwards}
+.hero h1 .ln:nth-child(1) > i{animation-delay:.10s}
+.hero h1 .ln:nth-child(2) > i{animation-delay:.20s}
+.hero h1 .ln:nth-child(3) > i{animation-delay:.30s}
+@keyframes rise{to{transform:none}}
+
+.hero-sub{margin-top:26px;font-size:clamp(15.5px,1.7vw,19px);color:var(--on-dark-dim);max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;align-items:center}
+.hero-note{font-size:12.5px;color:var(--on-dark-dim);display:flex;align-items:center;gap:8px}
+.hero-note b{color:var(--on-dark);font-weight:600}
+
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:52px;padding-top:32px;border-top:1px solid var(--hair)}
+@media (max-width:520px){.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}}
+.hero-stats div > span{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:800;color:#fff;line-height:1}
+.hero-stats div > small{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-dim);font-weight:600;line-height:1.45}
+html[lang="ar"] .hero-stats div small{letter-spacing:0;font-size:12.5px;text-transform:none}
+
+/* hero phone cluster */
+.cluster{position:relative;height:min(74vh,720px);display:flex;align-items:center;justify-content:center}
+@media (max-width:980px){.cluster{height:auto;padding-top:20px}}
+.cluster img{
+  position:absolute;width:56%;filter:drop-shadow(0 40px 70px rgba(0,0,0,.6));
+  animation:float 9s ease-in-out infinite;
+}
+.cluster img.c1{inset-inline-start:4%;top:8%;width:50%;z-index:1;transform:rotate(-8deg);animation-delay:-1s;opacity:.95}
+.cluster img.c2{inset-inline-end:2%;top:2%;width:52%;z-index:1;transform:rotate(7deg);animation-delay:-4.5s;opacity:.95}
+.cluster img.c3{position:relative;width:62%;z-index:3;animation-delay:-2.5s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@media (max-width:980px){
+  .cluster img{position:relative;animation:none;filter:drop-shadow(0 24px 44px rgba(0,0,0,.5))}
+  .cluster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}
+  .cluster img.c1,.cluster img.c2,.cluster img.c3{width:100%;inset:auto;transform:none;opacity:1}
+}
+
+/* scroll hint */
+.scroll-hint{position:absolute;bottom:26px;inset-inline-start:50%;translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-dim)}
+html[lang="ar"] .scroll-hint{letter-spacing:0;text-transform:none;font-size:12px}
+.scroll-hint i{display:block;width:1px;height:44px;background:linear-gradient(var(--red),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%,100%{opacity:.25;transform:scaleY(.5);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+@media (max-width:980px){.scroll-hint{display:none}}
+
+/* ============================================================
+   CONVEYOR TICKER
+   ============================================================ */
+.conveyor{
+  border-block:1px solid var(--hair);background:var(--navy-900);
+  padding:20px 0;overflow:hidden;position:relative;
+}
+.conveyor::before,.conveyor::after{content:"";position:absolute;top:0;bottom:0;width:16vw;z-index:2;pointer-events:none}
+.conveyor::before{inset-inline-start:0;background:linear-gradient(to right,var(--navy-900),transparent)}
+.conveyor::after{inset-inline-end:0;background:linear-gradient(to left,var(--navy-900),transparent)}
+html[dir="rtl"] .conveyor::before{background:linear-gradient(to left,var(--navy-900),transparent)}
+html[dir="rtl"] .conveyor::after{background:linear-gradient(to right,var(--navy-900),transparent)}
+.track{display:flex;width:max-content;animation:slide 42s linear infinite}
+.conveyor:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+html[dir="rtl"] .track{animation-name:slideR}
+@keyframes slideR{to{transform:translateX(50%)}}
+.track > span{
+  display:inline-flex;align-items:center;gap:14px;padding-inline:26px;
+  font-size:clamp(15px,1.9vw,22px);font-weight:700;color:var(--on-dark-dim);white-space:nowrap;
+}
+.track > span::after{content:"";width:7px;height:7px;border-radius:99px;background:var(--red);flex:none}
+.track > span:nth-child(3n)::after{background:var(--gold)}
+.track > span:nth-child(3n+1)::after{background:var(--blue)}
+
+/* ============================================================
+   LIGHT SECTION SHELL
+   ============================================================ */
+.light{background:var(--paper);color:var(--navy-800)}
+.light .sec-head h2{color:var(--navy-800)}
+.paper2{background:var(--paper-2)}
+
+/* ============================================================
+   OVERVIEW — what it is
+   ============================================================ */
+.overview{padding:clamp(80px,10vw,140px) 0}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(16px,2vw,24px)}
+.ov-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:30px 28px;
+  position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;
+}
+.ov-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(14,41,68,.34);border-color:var(--navy-800)}
+.ov-card .num{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.16em}
+.ov-card h3{font-size:19px;margin:14px 0 10px;color:var(--navy-800)}
+.ov-card p{font-size:14.5px;color:var(--gray);line-height:1.7}
+.ov-card i.deco{position:absolute;inset-inline-end:-30px;bottom:-30px;width:120px;height:120px;border-radius:99px;background:radial-gradient(circle,rgba(237,68,69,.10),transparent 70%)}
+
+/* ============================================================
+   TWO WORLDS — role switch
+   ============================================================ */
+.worlds{padding:clamp(80px,10vw,140px) 0;background:linear-gradient(180deg,var(--navy-950),var(--navy-900) 55%,var(--navy-950))}
+.switcher{display:inline-flex;padding:5px;border:1px solid var(--hair-strong);border-radius:99px;background:rgba(255,255,255,.04);margin-bottom:44px;position:relative}
+.switcher button{padding:12px 30px;border-radius:99px;font-weight:700;font-size:14.5px;color:var(--on-dark-dim);transition:.3s;position:relative;z-index:2}
+.switcher button.on{color:#fff}
+.switcher .pill{position:absolute;top:5px;bottom:5px;border-radius:99px;background:var(--red);transition:all .45s var(--ease);z-index:1;box-shadow:0 10px 26px -10px rgba(237,68,69,.85)}
+
+.world{display:none;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,64px);align-items:start}
+.world.on{display:grid;animation:fadeUp .6s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.world.on{grid-template-columns:1fr}}
+.world h3{font-size:clamp(26px,3.6vw,40px);margin-bottom:16px}
+.world > div > p{color:var(--on-dark-dim);font-size:16px;margin-bottom:28px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.feat li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--hair)}
+.feat li:last-child{border-bottom:1px solid var(--hair)}
+.feat li svg{flex:none;margin-top:3px}
+.feat li b{display:block;font-size:14.5px;font-weight:600;color:#fff}
+.feat li small{display:block;font-size:13px;color:var(--on-dark-dim);line-height:1.6}
+
+.rail{display:flex;gap:16px;overflow-x:auto;min-width:0;padding-bottom:18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--navy-600) transparent}
+.world > div{min-width:0}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:var(--navy-600);border-radius:99px}
+.rail::-webkit-scrollbar-track{background:transparent}
+.rail figure{margin:0;flex:none;width:clamp(190px,25vw,244px);scroll-snap-align:start}
+.rail img{width:100%;cursor:zoom-in;transition:transform .45s var(--ease);filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+.rail img:hover{transform:translateY(-10px) scale(1.02)}
+.rail figcaption{margin-top:10px;font-size:12px;color:var(--on-dark-dim);text-align:center;font-weight:500}
+
+/* ============================================================
+   JOURNEY — the tracking route (signature section)
+   ============================================================ */
+.journey{padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,110px);background:var(--paper);color:var(--navy-800);overflow:hidden}
+.journey .sec-head p{color:var(--gray)}
+.route-wrap{position:relative;padding-inline-start:clamp(46px,7vw,110px)}
+@media (max-width:760px){.route-wrap{padding-inline-start:38px}}
+.route-line{
+  position:absolute;inset-inline-start:clamp(14px,3vw,44px);top:8px;bottom:60px;width:2px;
+  background:repeating-linear-gradient(to bottom,var(--border) 0 7px,transparent 7px 15px);
+}
+@media (max-width:760px){.route-line{inset-inline-start:9px}}
+.route-fill{position:absolute;inset-inline-start:0;top:0;width:2px;height:0;background:linear-gradient(180deg,var(--red),var(--red-hot));transition:height .12s linear;box-shadow:0 0 14px rgba(237,68,69,.6)}
+
+.stop{position:relative;padding-block:clamp(34px,5vw,58px)}
+.stop-dot{
+  position:absolute;inset-inline-start:calc(clamp(14px,3vw,44px) - clamp(46px,7vw,110px) - 9px);top:clamp(38px,5vw,62px);
+  width:20px;height:20px;border-radius:99px;background:var(--paper);border:2px solid var(--border);
+  display:grid;place-items:center;transition:.5s var(--ease);
+}
+@media (max-width:760px){.stop-dot{inset-inline-start:-38px;inset-inline-start:calc(9px - 38px - 9px)}}
+.stop-dot::after{content:"";width:7px;height:7px;border-radius:99px;background:var(--border);transition:.5s var(--ease)}
+.stop.in .stop-dot{border-color:var(--red);transform:scale(1.15);box-shadow:0 0 0 6px rgba(237,68,69,.12)}
+.stop.in .stop-dot::after{background:var(--red)}
+
+.stop-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.stop-num{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--red)}
+.stop h3{font-size:clamp(22px,3.2vw,34px);color:var(--navy-800)}
+.stop > p{color:var(--gray);max-width:64ch;font-size:15px;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:99px;background:var(--paper-3);color:var(--navy-700);border:1px solid var(--border)}
+
+.shots{display:flex;gap:14px;overflow-x:auto;min-width:0;padding-bottom:16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.shots::-webkit-scrollbar{height:6px}
+.shots::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.shots figure{margin:0;flex:none;width:clamp(178px,22vw,230px);scroll-snap-align:start}
+.shots img{width:100%;cursor:zoom-in;transition:transform .45s var(--ease);filter:drop-shadow(0 18px 30px rgba(14,41,68,.24))}
+.shots img:hover{transform:translateY(-10px)}
+.shots figcaption{margin-top:10px;font-size:11.5px;color:var(--gray);text-align:center;font-weight:500;line-height:1.5}
+
+/* ============================================================
+   FLEET
+   ============================================================ */
+.fleet{padding:clamp(80px,10vw,140px) 0;background:var(--paper-2);color:var(--navy-800)}
+.fleet .sec-head p{color:var(--gray)}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.veh{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:26px;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);position:relative;overflow:hidden;
+}
+.veh:hover{transform:translateY(-8px);box-shadow:0 30px 54px -30px rgba(14,41,68,.4)}
+.veh img{width:100%;height:104px;margin:0 0 18px;object-fit:contain}
+.veh h4{font-size:17px;color:var(--navy-800);margin-bottom:6px}
+.veh p{font-size:13.5px;color:var(--gray)}
+.veh .tag{position:absolute;top:16px;inset-inline-end:16px;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--red);background:rgba(237,68,69,.09);padding:5px 10px;border-radius:99px}
+
+/* ============================================================
+   COVERAGE
+   ============================================================ */
+.coverage{padding:clamp(80px,10vw,140px) 0;background:var(--navy-950);position:relative;overflow:hidden}
+.coverage::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle,var(--hair) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(90% 70% at 50% 50%,#000,transparent 75%);
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 50%,#000,transparent 75%);
+}
+.coverage .wrap{position:relative;z-index:2}
+.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px}
+.country{
+  display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:16px;
+  border:1px solid var(--hair);background:rgba(255,255,255,.035);
+  transition:transform .35s var(--ease),background .35s,border-color .35s;
+}
+.country:hover{transform:translateY(-6px);background:rgba(255,255,255,.08);border-color:var(--hair-strong)}
+.country img{width:34px;height:34px;border-radius:8px;flex:none;object-fit:cover}
+.country b{display:block;font-size:15px;font-weight:600;color:#fff}
+.country small{font-size:12px;color:var(--on-dark-dim);letter-spacing:.08em}
+
+/* ============================================================
+   CAPABILITIES GRID
+   ============================================================ */
+.caps{padding:clamp(80px,10vw,140px) 0;background:var(--paper);color:var(--navy-800)}
+.caps .sec-head p{color:var(--gray)}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.cap{background:#fff;padding:32px 28px;transition:background .35s}
+.cap:hover{background:var(--paper-2)}
+.cap .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy-800);margin-bottom:18px}
+.cap:nth-child(3n+2) .ico{background:var(--red)}
+.cap:nth-child(3n+3) .ico{background:var(--navy-600)}
+.cap h4{font-size:16px;margin-bottom:8px;color:var(--navy-800)}
+.cap p{font-size:13.8px;color:var(--gray);line-height:1.72}
+
+/* ============================================================
+   COMPLIANCE / INVOICE
+   ============================================================ */
+.invoice-sec{padding:clamp(80px,10vw,140px) 0;background:var(--navy-900);overflow:hidden}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,72px);align-items:center}
+.inv-grid > div{min-width:0}
+@media (max-width:900px){.inv-grid{grid-template-columns:1fr}}
+.paylogos{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.paylogos div{background:#fff;border-radius:12px;padding:12px 18px;display:grid;place-items:center;height:56px}
+.paylogos img{height:26px;width:auto;object-fit:contain}
+
+/* waybill card */
+.waybill{
+  background:#fff;border-radius:18px;color:var(--navy-800);overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.85);position:relative;
+}
+.waybill .wb-top{background:var(--navy-800);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.waybill .wb-top svg{height:24px;width:auto}
+.waybill .wb-top small{font-size:10.5px;letter-spacing:.16em;color:var(--on-dark-dim);font-weight:700}
+.wb-perf{height:18px;background:var(--navy-800);position:relative}
+.wb-perf::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 9px 100%,transparent 8px,#fff 8.5px);background-size:18px 18px;background-repeat:repeat-x}
+.wb-body{padding:26px}
+.wb-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.wb-row:last-of-type{border-bottom:0}
+.wb-row > span{color:var(--gray)}
+.wb-row > b{font-weight:600;color:var(--navy-800)}
+.wb-total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:18px;border-top:2px solid var(--navy-800)}
+.wb-total b{font-size:24px;font-weight:800}
+.barcode{margin-top:24px;height:56px;background-image:repeating-linear-gradient(90deg,var(--navy-800) 0 2px,transparent 2px 4px,var(--navy-800) 4px 5px,transparent 5px 9px,var(--navy-800) 9px 12px,transparent 12px 14px,var(--navy-800) 14px 15px,transparent 15px 20px)}
+.wb-code{text-align:center;margin-top:8px;font-size:12px;letter-spacing:.32em;color:var(--gray);font-weight:600}
+
+/* ============================================================
+   GRADES
+   ============================================================ */
+.grades{padding:clamp(80px,10vw,140px) 0;background:var(--paper-2);color:var(--navy-800)}
+.grades .sec-head p{color:var(--gray)}
+.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.grade{border-radius:var(--r);padding:34px 28px;position:relative;overflow:hidden;border:1px solid var(--border);background:#fff;transition:transform .4s var(--ease)}
+.grade:hover{transform:translateY(-8px)}
+.grade .medal{width:54px;height:54px;border-radius:99px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:19px;margin-bottom:20px}
+.grade.g1 .medal{background:linear-gradient(140deg,#FFD84D,#E0A800)}
+.grade.g2 .medal{background:linear-gradient(140deg,#D7DEE6,#9AA7B4)}
+.grade.g3 .medal{background:linear-gradient(140deg,#D89A6A,#A8683C)}
+.grade h4{font-size:19px;margin-bottom:8px}
+.grade p{font-size:13.8px;color:var(--gray)}
+.grade::after{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:3px}
+.grade.g1::after{background:linear-gradient(90deg,#FFD84D,#E0A800)}
+.grade.g2::after{background:linear-gradient(90deg,#D7DEE6,#9AA7B4)}
+.grade.g3::after{background:linear-gradient(90deg,#D89A6A,#A8683C)}
+
+/* ============================================================
+   GALLERY — all 32, untouched
+   ============================================================ */
+.gallery{padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,100px);background:var(--navy-950)}
+.marquee{overflow:hidden;position:relative;margin-bottom:16px}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:14vw;z-index:2;pointer-events:none}
+.marquee::before{inset-inline-start:0;background:linear-gradient(to right,var(--navy-950),transparent)}
+.marquee::after{inset-inline-end:0;background:linear-gradient(to left,var(--navy-950),transparent)}
+html[dir="rtl"] .marquee::before{background:linear-gradient(to left,var(--navy-950),transparent)}
+html[dir="rtl"] .marquee::after{background:linear-gradient(to right,var(--navy-950),transparent)}
+.m-track{display:flex;gap:16px;width:max-content;animation:mrun 70s linear infinite}
+.m-track.rev{animation-direction:reverse}
+.marquee:hover .m-track{animation-play-state:paused}
+@keyframes mrun{to{transform:translateX(-50%)}}
+.m-track img{width:clamp(146px,17vw,196px);cursor:zoom-in;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));transition:transform .4s var(--ease)}
+.m-track img:hover{transform:translateY(-10px) scale(1.03)}
+
+.grid-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(44px,6vw,72px)}
+.grid-all figure{margin:0}
+.grid-all img{width:100%;cursor:zoom-in;transition:transform .4s var(--ease);filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.grid-all img:hover{transform:translateY(-8px) scale(1.02)}
+.grid-all figcaption{margin-top:10px;font-size:11.5px;color:var(--on-dark-dim);text-align:center;line-height:1.5}
+.grid-all figcaption i{display:block;font-style:normal;font-size:10px;color:var(--navy-500);font-weight:700;letter-spacing:.1em;margin-bottom:3px}
+
+/* ============================================================
+   TECH
+   ============================================================ */
+.tech{padding:clamp(80px,10vw,140px) 0;background:var(--navy-900);border-top:1px solid var(--hair)}
+.pk{display:flex;flex-wrap:wrap;gap:10px}
+.pk span{
+  font-size:13px;font-weight:500;padding:10px 16px;border-radius:10px;
+  border:1px solid var(--hair);background:rgba(255,255,255,.03);color:var(--on-dark-dim);
+  transition:.3s;font-family:var(--font-en);
+}
+.pk span:hover{color:#fff;border-color:var(--red);background:rgba(237,68,69,.10)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:16px;overflow:hidden;margin-top:44px}
+.spec div{background:var(--navy-900);padding:24px}
+.spec small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-dim);font-weight:700;margin-bottom:8px}
+html[lang="ar"] .spec small{letter-spacing:0;text-transform:none;font-size:12.5px}
+.spec b{font-size:17px;font-weight:700;color:#fff;font-family:var(--font-en)}
+
+/* ============================================================
+   DOWNLOAD
+   ============================================================ */
+.download{padding:clamp(80px,10vw,150px) 0;background:linear-gradient(160deg,var(--navy-800),var(--navy-950) 70%);position:relative;overflow:hidden}
+.download::before{
+  content:"";position:absolute;width:760px;height:760px;border-radius:99px;
+  inset-inline-end:-260px;top:-320px;background:radial-gradient(circle,rgba(237,68,69,.24),transparent 66%);
+}
+.dl-card{
+  position:relative;z-index:2;background:rgba(255,255,255,.045);border:1px solid var(--hair-strong);
+  border-radius:26px;padding:clamp(30px,5vw,58px);backdrop-filter:blur(20px);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,58px);align-items:center;
+}
+@media (max-width:860px){.dl-card{grid-template-columns:1fr}}
+.dl-card h2{font-size:clamp(28px,4.4vw,50px);margin:20px 0 16px}
+.dl-card > div > p{color:var(--on-dark-dim);font-size:16px;max-width:52ch}
+.dl-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:16px;overflow:hidden;margin-top:34px}
+.dl-meta div{background:rgba(6,20,34,.6);padding:18px 20px}
+.dl-meta small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-dim);font-weight:700}
+html[lang="ar"] .dl-meta small{letter-spacing:0;text-transform:none;font-size:12px}
+.dl-meta b{display:block;margin-top:6px;font-size:16px;color:#fff;font-family:var(--font-en)}
+.dl-big{
+  display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;
+  padding:38px 26px;border-radius:22px;background:rgba(255,255,255,.05);border:1px dashed var(--hair-strong);
+}
+.dl-big img.appicon{width:88px;height:88px;border-radius:22px;border:1px solid rgba(255,255,255,.24);box-shadow:0 20px 40px -18px rgba(0,0,0,.85),0 0 0 8px rgba(255,255,255,.03)}
+.dl-big .btn{width:100%}
+.dl-warn{font-size:12px;color:var(--on-dark-dim);line-height:1.7;max-width:34ch}
+
+/* ---- Scan-to-install QR ---- */
+.qr-card{
+  position:relative;width:min(232px,64vw);aspect-ratio:1;
+  background:#fff;border-radius:18px;padding:14px;
+  box-shadow:0 26px 54px -22px rgba(0,0,0,.8);
+}
+.qr-card svg{display:block;width:100%;height:100%}
+.qr-logo{
+  position:absolute;inset:50% auto auto 50%;translate:-50% -50%;
+  width:23%;height:23%;border-radius:9px;
+  border:3px solid #fff;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.qr-head{display:flex;flex-direction:column;gap:5px;align-items:center}
+.qr-head b{font-size:16px;font-weight:700;color:#fff}
+.qr-head span{font-size:12.5px;color:var(--on-dark-dim);max-width:30ch}
+.qr-or{
+  display:flex;align-items:center;gap:14px;width:100%;
+  font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-dim);
+}
+html[lang="ar"] .qr-or{letter-spacing:0;text-transform:none;font-size:12.5px}
+.qr-or::before,.qr-or::after{content:"";height:1px;flex:1;background:var(--hair-strong)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--navy-950);border-top:1px solid var(--hair);padding:clamp(50px,7vw,80px) 0 40px}
+.foot{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;align-items:flex-start}
+.foot svg{height:34px;width:auto;margin-bottom:16px}
+.foot p{font-size:13px;color:var(--on-dark-dim);max-width:40ch}
+.foot-links{display:flex;gap:40px;flex-wrap:wrap}
+.foot-links div h5{margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-dim);font-weight:800}
+html[lang="ar"] .foot-links div h5{letter-spacing:0;text-transform:none;font-size:13px}
+.foot-links a{display:block;font-size:13.5px;color:var(--on-dark);padding:5px 0;transition:color .25s}
+.foot-links a:hover{color:var(--red)}
+.foot-bot{margin-top:44px;padding-top:24px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--on-dark-dim)}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+#lb{
+  position:fixed;inset:0;z-index:200;background:rgba(4,12,22,.94);backdrop-filter:blur(12px);
+  display:none;place-items:center;padding:20px;
+}
+#lb.on{display:grid}
+#lb img{max-height:88vh;max-width:min(100%,520px);filter:drop-shadow(0 30px 60px rgba(0,0,0,.8));animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#lb .cap{position:absolute;bottom:26px;inset-inline:0;text-align:center;font-size:13px;color:var(--on-dark-dim)}
+#lb .cap b{display:block;color:#fff;font-size:15px;font-weight:600;margin-bottom:3px}
+#lb button{
+  position:absolute;width:52px;height:52px;border-radius:99px;background:rgba(255,255,255,.09);
+  border:1px solid var(--hair-strong);display:grid;place-items:center;transition:.25s;color:#fff;
+}
+#lb button:hover{background:var(--red);border-color:var(--red)}
+#lb .close{top:22px;inset-inline-end:22px}
+#lb .prev{inset-inline-start:22px;top:50%;translate:0 -50%}
+#lb .next{inset-inline-end:22px;top:50%;translate:0 -50%}
+html[dir="rtl"] #lb .prev svg,html[dir="rtl"] #lb .next svg{transform:scaleX(-1)}
+@media (max-width:640px){#lb .prev{inset-inline-start:10px}#lb .next{inset-inline-end:10px}#lb button{width:44px;height:44px}}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav id="nav">
+  <a href="#top" class="brand" aria-label="JEDEX Express">
+    <svg viewBox="0 0 248 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JEDEX Express">
+      <path d="M23.0362 15.7273H32.9155V48.6889C32.9155 51.7358 32.2307 54.3826 30.8612 56.6293C29.507 58.8759 27.6219 60.6071 25.206 61.8228C22.79 63.0385 19.9817 63.6463 16.7809 63.6463C13.9341 63.6463 11.3488 63.1462 9.02521 62.146C6.71697 61.1303 4.88577 59.5915 3.53161 57.5295C2.17744 55.4521 1.50805 52.8437 1.52344 49.7045H11.4719C11.5027 50.951 11.7566 52.0205 12.2337 52.913C12.7261 53.7901 13.3955 54.4672 14.2418 54.9442C15.1036 55.4059 16.1192 55.6367 17.2887 55.6367C18.5198 55.6367 19.5585 55.3751 20.4048 54.8519C21.2666 54.3133 21.9206 53.5285 22.3668 52.4975C22.8131 51.4665 23.0362 50.197 23.0362 48.6889V15.7273Z" fill="#fff"/>
+      <path d="M50.1087 63V15.7273H81.9624V23.9677H60.1033V35.2319H80.3235V43.4723H60.1033V54.7596H82.0547V63H50.1087Z" fill="#fff"/>
+      <path d="M214.48 15.7273L224.013 31.8388H224.382L233.962 15.7273H245.249L230.822 39.3636L245.572 63H234.077L224.382 46.8654H224.013L214.319 63H202.87L217.665 39.3636L203.147 15.7273H214.48Z" fill="#ED4445"/>
+      <path d="M156.109 63V15.7273H187.962V23.9677H166.103V35.2319H186.324V43.4723H166.103V54.7596H188.055V63H156.109Z" fill="#ED4445"/>
+      <path d="M115.866 63H99.1087V15.7273H116.005C120.76 15.7273 124.853 16.6736 128.285 18.5664C131.716 20.4438 134.355 23.1444 136.202 26.6683C138.064 30.1922 138.995 34.4086 138.995 39.3175C138.995 44.2417 138.064 48.4735 136.202 52.0128C134.355 55.5521 131.701 58.2681 128.239 60.1609C124.792 62.0536 120.668 63 115.866 63ZM109.103 54.4364H115.451C118.406 54.4364 120.891 53.9132 122.907 52.8668C124.938 51.805 126.461 50.1662 127.477 47.9503C128.508 45.719 129.023 42.8414 129.023 39.3175C129.023 35.8243 128.508 32.9698 127.477 30.7539C126.461 28.538 124.946 26.9068 122.93 25.8604C120.914 24.814 118.429 24.2908 115.474 24.2908H109.103V54.4364Z" fill="#ED4445"/>
+      <path d="M169.761 103V88.4545H178.54V90.017H171.523V94.9318H178.085V96.4943H171.523V101.438H178.653V103H169.761ZM182.737 92.0909L185.351 96.5511L187.964 92.0909H189.896L186.374 97.5455L189.896 103H187.964L185.351 98.767L182.737 103H180.805L184.271 97.5455L180.805 92.0909H182.737ZM192.288 107.091V92.0909H193.907V93.8239H194.106C194.229 93.6345 194.4 93.393 194.618 93.0994C194.84 92.8011 195.157 92.536 195.569 92.304C195.986 92.0672 196.549 91.9489 197.26 91.9489C198.178 91.9489 198.988 92.1785 199.689 92.6378C200.389 93.0971 200.936 93.7481 201.329 94.5909C201.722 95.4337 201.919 96.428 201.919 97.5739C201.919 98.7292 201.722 99.7306 201.329 100.578C200.936 101.421 200.392 102.074 199.696 102.538C199 102.998 198.197 103.227 197.288 103.227C196.587 103.227 196.026 103.111 195.605 102.879C195.183 102.643 194.859 102.375 194.632 102.077C194.404 101.774 194.229 101.523 194.106 101.324H193.964V107.091H192.288ZM193.936 97.5455C193.936 98.3693 194.056 99.0961 194.298 99.7259C194.539 100.351 194.892 100.841 195.356 101.196C195.82 101.546 196.388 101.722 197.061 101.722C197.761 101.722 198.346 101.537 198.815 101.168C199.288 100.794 199.644 100.292 199.88 99.6619C200.122 99.0275 200.243 98.322 200.243 97.5455C200.243 96.7784 200.124 96.0871 199.887 95.4716C199.655 94.8513 199.303 94.3613 198.829 94.0014C198.36 93.6368 197.771 93.4545 197.061 93.4545C196.379 93.4545 195.806 93.6274 195.342 93.973C194.878 94.3139 194.528 94.7921 194.291 95.4077C194.054 96.0185 193.936 96.7311 193.936 97.5455ZM204.475 103V92.0909H206.095V93.7386H206.208C206.407 93.1989 206.767 92.7609 207.288 92.4247C207.809 92.0885 208.396 91.9205 209.049 91.9205C209.172 91.9205 209.326 91.9228 209.511 91.9276C209.696 91.9323 209.835 91.9394 209.93 91.9489V93.6534C209.873 93.6392 209.743 93.6179 209.539 93.5895C209.341 93.5563 209.13 93.5398 208.907 93.5398C208.377 93.5398 207.904 93.651 207.487 93.8736C207.075 94.0914 206.748 94.3944 206.507 94.7827C206.27 95.1662 206.152 95.6042 206.152 96.0966V103H204.475ZM216.159 103.227C215.108 103.227 214.201 102.995 213.439 102.531C212.681 102.062 212.096 101.409 211.684 100.571C211.277 99.7282 211.074 98.7481 211.074 97.6307C211.074 96.5133 211.277 95.5284 211.684 94.6761C212.096 93.8191 212.669 93.1515 213.403 92.6733C214.142 92.1903 215.003 91.9489 215.988 91.9489C216.556 91.9489 217.118 92.0436 217.672 92.233C218.225 92.4223 218.73 92.7301 219.184 93.1562C219.639 93.5777 220.001 94.1364 220.271 94.8324C220.541 95.5284 220.676 96.3854 220.676 97.4034V98.1136H212.267V96.6648H218.971C218.971 96.0492 218.848 95.5 218.602 95.017C218.36 94.5341 218.015 94.1529 217.565 93.8736C217.12 93.5942 216.594 93.4545 215.988 93.4545C215.321 93.4545 214.743 93.6203 214.255 93.9517C213.772 94.2784 213.401 94.7045 213.14 95.2301C212.88 95.7557 212.75 96.3191 212.75 96.9205V97.8864C212.75 98.7102 212.892 99.4086 213.176 99.9815C213.465 100.55 213.865 100.983 214.376 101.281C214.887 101.575 215.482 101.722 216.159 101.722C216.599 101.722 216.997 101.66 217.352 101.537C217.712 101.409 218.022 101.22 218.282 100.969C218.543 100.713 218.744 100.396 218.886 100.017L220.505 100.472C220.335 101.021 220.048 101.504 219.646 101.92C219.243 102.332 218.746 102.654 218.154 102.886C217.563 103.114 216.897 103.227 216.159 103.227ZM230.953 94.5341L229.447 94.9602C229.352 94.7093 229.213 94.4654 229.028 94.2287C228.848 93.9872 228.602 93.7884 228.289 93.6321C227.977 93.4759 227.577 93.3977 227.089 93.3977C226.422 93.3977 225.865 93.5516 225.42 93.8594C224.98 94.1624 224.76 94.5483 224.76 95.017C224.76 95.4337 224.911 95.7628 225.214 96.0043C225.517 96.2457 225.991 96.447 226.635 96.608L228.254 97.0057C229.229 97.2424 229.956 97.6046 230.434 98.0923C230.913 98.5753 231.152 99.1979 231.152 99.9602C231.152 100.585 230.972 101.144 230.612 101.636C230.257 102.129 229.76 102.517 229.12 102.801C228.481 103.085 227.738 103.227 226.89 103.227C225.778 103.227 224.857 102.986 224.127 102.503C223.398 102.02 222.937 101.314 222.743 100.386L224.333 99.9886C224.485 100.576 224.771 101.016 225.193 101.31C225.619 101.603 226.175 101.75 226.862 101.75C227.643 101.75 228.263 101.584 228.723 101.253C229.187 100.917 229.419 100.514 229.419 100.045C229.419 99.6667 229.286 99.3494 229.021 99.0938C228.756 98.8333 228.349 98.6392 227.799 98.5114L225.981 98.0852C224.982 97.8485 224.248 97.4815 223.779 96.9844C223.315 96.4825 223.083 95.8551 223.083 95.1023C223.083 94.4867 223.256 93.9422 223.602 93.4688C223.952 92.9953 224.428 92.6236 225.029 92.3537C225.636 92.0838 226.322 91.9489 227.089 91.9489C228.169 91.9489 229.016 92.1856 229.632 92.6591C230.252 93.1326 230.692 93.7576 230.953 94.5341ZM241.402 94.5341L239.896 94.9602C239.802 94.7093 239.662 94.4654 239.477 94.2287C239.297 93.9872 239.051 93.7884 238.739 93.6321C238.426 93.4759 238.026 93.3977 237.538 93.3977C236.871 93.3977 236.314 93.5516 235.869 93.8594C235.429 94.1624 235.209 94.5483 235.209 95.017C235.209 95.4337 235.36 95.7628 235.663 96.0043C235.966 96.2457 236.44 96.447 237.084 96.608L238.703 97.0057C239.679 97.2424 240.405 97.6046 240.884 98.0923C241.362 98.5753 241.601 99.1979 241.601 99.9602C241.601 100.585 241.421 101.144 241.061 101.636C240.706 102.129 240.209 102.517 239.57 102.801C238.93 103.085 238.187 103.227 237.339 103.227C236.227 103.227 235.306 102.986 234.577 102.503C233.848 102.02 233.386 101.314 233.192 100.386L234.783 99.9886C234.934 100.576 235.221 101.016 235.642 101.31C236.068 101.603 236.625 101.75 237.311 101.75C238.092 101.75 238.713 101.584 239.172 101.253C239.636 100.917 239.868 100.514 239.868 100.045C239.868 99.6667 239.735 99.3494 239.47 99.0938C239.205 98.8333 238.798 98.6392 238.249 98.5114L236.43 98.0852C235.431 97.8485 234.697 97.4815 234.229 96.9844C233.765 96.4825 233.533 95.8551 233.533 95.1023C233.533 94.4867 233.705 93.9422 234.051 93.4688C234.402 92.9953 234.877 92.6236 235.479 92.3537C236.085 92.0838 236.771 91.9489 237.538 91.9489C238.618 91.9489 239.465 92.1856 240.081 92.6591C240.701 93.1326 241.142 93.7576 241.402 94.5341Z" fill="#fff"/>
+      <path d="M0 96L152 96" stroke="#fff" stroke-width="3" stroke-miterlimit="10"/>
+    </svg>
+  </a>
+
+  <div class="nav-links">
+    <a href="#overview"><span class="l-en">Overview</span><span class="l-ar">نظرة عامة</span></a>
+    <a href="#worlds"><span class="l-en">Two Roles</span><span class="l-ar">الدورين</span></a>
+    <a href="#journey"><span class="l-en">The Journey</span><span class="l-ar">رحلة الشحنة</span></a>
+    <a href="#fleet"><span class="l-en">Fleet</span><span class="l-ar">الأسطول</span></a>
+    <a href="#coverage"><span class="l-en">Coverage</span><span class="l-ar">التغطية</span></a>
+    <a href="#gallery"><span class="l-en">Screens</span><span class="l-ar">الشاشات</span></a>
+    <a href="#tech"><span class="l-en">Tech</span><span class="l-ar">التقنية</span></a>
+  </div>
+
+  <div class="lang" role="group" aria-label="Language">
+    <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+    <button id="btn-ar" onclick="setLang('ar')">ع</button>
+  </div>
+
+  <a class="btn btn-primary nav-dl" href="https://github.com/mhammedkh20/jedex-express/releases/download/v1.0.0/JEDEX-Express-v1.0.0.apk">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+    <span class="txt"><span class="l-en">Get the APK</span><span class="l-ar">حمّل التطبيق</span></span>
+  </a>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">
+        <span class="l-en">Flutter&nbsp;· iOS &amp; Android · Arabic + English</span>
+        <span class="l-ar">فلاتر&nbsp;· آيفون وأندرويد · عربي وإنجليزي</span>
+      </span>
+
+      <h1>
+        <span class="l-en">
+          <span class="ln"><i>Ship it.</i></span>
+          <span class="ln"><i>Track it.</i></span>
+          <span class="ln"><i><span class="hl">Delivered.</span></i></span>
+        </span>
+        <span class="l-ar">
+          <span class="ln"><i>أرسِلها.</i></span>
+          <span class="ln"><i>تتبّعها.</i></span>
+          <span class="ln"><i><span class="hl">وصلت.</span></i></span>
+        </span>
+      </h1>
+
+      <p class="hero-sub">
+        <span class="l-en"><b>JEDEX Express</b> is a two&#8209;sided delivery platform that pairs senders with a vetted fleet of captains across the Arabian Gulf — from a three&#8209;hour pickup promise and live route tracking, all the way to a tax&#8209;ready e&#8209;invoice.</span>
+        <span class="l-ar"><b>جدكس إكسبرس</b> منصّة توصيل ثنائية الجانب تربط المُرسِل بأسطول كباتن موثّقين في دول الخليج — من وعد استلام خلال ثلاث ساعات وتتبّع مباشر للمسار، وصولاً إلى فاتورة إلكترونية جاهزة ضريبياً.</span>
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/mhammedkh20/jedex-express/releases/download/v1.0.0/JEDEX-Express-v1.0.0.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span><span class="l-en">Download APK · 90 MB</span><span class="l-ar">تحميل APK · ٩٠ ميجابايت</span></span>
+        </a>
+        <a class="btn btn-ghost" href="#journey">
+          <span><span class="l-en">Walk the journey</span><span class="l-ar">اكتشف الرحلة</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <!-- final values are in the markup so they read correctly even
+             before (or without) the count-up animation -->
+        <div><span class="mono" data-count="32">32</span><small><span class="l-en">Screens Shipped</span><span class="l-ar">شاشة مُنجزة</span></small></div>
+        <div><span class="mono" data-count="6">6</span><small><span class="l-en">Gulf Markets</span><span class="l-ar">سوق خليجي</span></small></div>
+        <div><span class="mono" data-count="4">4</span><small><span class="l-en">Vehicle Classes</span><span class="l-ar">فئة مركبات</span></small></div>
+        <div><span class="mono" data-count="2">2</span><small><span class="l-en">Apps In One</span><span class="l-ar">تطبيقان في واحد</span></small></div>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <img class="c1" src="screenshots/8.png" alt="Order list" loading="eager" decoding="async">
+      <img class="c3" src="screenshots/1.png" alt="JEDEX Express splash screen" loading="eager" decoding="async">
+      <img class="c2" src="screenshots/12.png" alt="Live route map" loading="eager" decoding="async">
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span><span class="l-en">Scroll</span><span class="l-ar">مرّر</span></span>
+    <i></i>
+  </div>
+</header>
+
+<!-- ══════════════════ CONVEYOR ══════════════════ -->
+<div class="conveyor" aria-hidden="true">
+  <div class="track" id="ticker"></div>
+</div>
+
+<!-- ══════════════════ OVERVIEW ══════════════════ -->
+<section class="overview light" id="overview">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow on-light"><span class="l-en">What is JEDEX</span><span class="l-ar">ما هو جدكس</span></span>
+      <h2>
+        <span class="l-en">One app, two economies:<br>the <span class="hl">sender</span> and the <span class="hl">captain</span>.</span>
+        <span class="l-ar">تطبيق واحد، اقتصادان:<br><span class="hl">المُرسِل</span> و<span class="hl">الكابتن</span>.</span>
+      </h2>
+      <p>
+        <span class="l-en">Most delivery apps solve one half of the problem. JEDEX carries the whole loop inside a single Flutter codebase — a customer creating a shipment, a driver claiming it under a countdown, the money settling, and the tax invoice landing in both inboxes.</span>
+        <span class="l-ar">معظم تطبيقات التوصيل تعالج نصف المشكلة فقط. جدكس يحمل الدورة كاملة داخل كود فلاتر واحد — عميل ينشئ شحنة، وكابتن يلتقطها ضمن عدّاد تنازلي، ثم تسوية مالية، وفاتورة ضريبية تصل الطرفين.</span>
+      </p>
+    </div>
+
+    <div class="ov-grid">
+      <div class="ov-card rv">
+        <i class="deco"></i>
+        <div class="num">01</div>
+        <h3><span class="l-en">A shipment, not a ride</span><span class="l-ar">شحنة، وليست رحلة</span></h3>
+        <p><span class="l-en">Every order carries a shipper, a consignee, a category, a weight, a carton count and attached files — modelled the way freight actually works, not like a food order.</span><span class="l-ar">كل طلب يحمل مُرسِلاً ومستلماً وفئة ووزناً وعدد كراتين وملفات مرفقة — مصمّم بمنطق الشحن الحقيقي، لا كطلب طعام.</span></p>
+      </div>
+      <div class="ov-card rv">
+        <i class="deco"></i>
+        <div class="num">02</div>
+        <h3><span class="l-en">Time is a contract</span><span class="l-ar">الوقت التزام</span></h3>
+        <p><span class="l-en">Captains accept under a 3&#8209;hour pickup window and a 3&#8209;hour delivery window. Miss it and a deduction is applied automatically to the settlement.</span><span class="l-ar">يقبل الكابتن ضمن نافذة استلام ٣ ساعات ونافذة تسليم ٣ ساعات. وعند التأخّر يُطبَّق خصم تلقائي على التسوية.</span></p>
+      </div>
+      <div class="ov-card rv">
+        <i class="deco"></i>
+        <div class="num">03</div>
+        <h3><span class="l-en">Proof at every hop</span><span class="l-ar">إثبات في كل خطوة</span></h3>
+        <p><span class="l-en">A scannable waybill, a barcode check at pickup, a live route map, and a three&#8209;axis rating — pick&#8209;up, delivery and receipt scored separately.</span><span class="l-ar">بوليصة شحن قابلة للمسح، وتحقّق بالباركود عند الاستلام، وخريطة مسار مباشرة، وتقييم ثلاثي — الاستلام والتوصيل والاستلام النهائي كلٌ على حدة.</span></p>
+      </div>
+      <div class="ov-card rv">
+        <i class="deco"></i>
+        <div class="num">04</div>
+        <h3><span class="l-en">Built bilingual</span><span class="l-ar">ثنائي اللغة أصلاً</span></h3>
+        <p><span class="l-en">Arabic and English are first&#8209;class from day one — full RTL mirroring, localized invoices and a language switch that lives in settings, not in a rebuild.</span><span class="l-ar">العربية والإنجليزية من الدرجة الأولى منذ اليوم الأول — انعكاس كامل للاتجاه، وفواتير مترجمة، ومبدّل لغة داخل الإعدادات لا يحتاج إعادة بناء.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TWO WORLDS ══════════════════ -->
+<section class="worlds" id="worlds">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="l-en">Two Roles, One Binary</span><span class="l-ar">دوران، تطبيق واحد</span></span>
+      <h2><span class="l-en">Switch identity without switching apps.</span><span class="l-ar">بدّل هويتك دون تبديل التطبيق.</span></h2>
+      <p><span class="l-en">A single account can wear both hats. Tap <em>Join Captain</em> in your profile, pass verification, and the whole navigation stack re&#8209;shapes itself around delivery work — then switch back to client whenever you like.</span><span class="l-ar">الحساب الواحد يرتدي القبّعتين. اضغط <em>انضم كابتن</em> من ملفك، اجتَز التوثيق، فتتبدّل واجهة التنقّل بالكامل نحو عمل التوصيل — ثم عُد عميلاً متى شئت.</span></p>
+    </div>
+
+    <div class="switcher rv" id="switcher">
+      <span class="pill" id="pill"></span>
+      <button class="on" data-w="client"><span class="l-en">Client</span><span class="l-ar">العميل</span></button>
+      <button data-w="captain"><span class="l-en">Captain</span><span class="l-ar">الكابتن</span></button>
+    </div>
+
+    <!-- CLIENT -->
+    <div class="world on" data-world="client">
+      <div>
+        <h3><span class="l-en">The Sender</span><span class="l-ar">المُرسِل</span></h3>
+        <p><span class="l-en">Four tabs, zero clutter: Order List, New Order, Messages, Profile. Everything a business or an individual needs to move a package and keep the paperwork clean.</span><span class="l-ar">أربعة تبويبات بلا فوضى: قائمة الطلبات، طلب جديد، الرسائل، الملف الشخصي. كل ما يحتاجه فرد أو منشأة لنقل طرد وإبقاء الأوراق مرتّبة.</span></p>
+        <ul class="feat">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Staged order list</span><span class="l-ar">قائمة طلبات بمراحل</span></b><small><span class="l-en">New · Waiting Pick&nbsp;Up · Waiting Delivered · Delivered, each with its own live count.</span><span class="l-ar">جديد · بانتظار الاستلام · بانتظار التسليم · تم التسليم، ولكل مرحلة عدّادها.</span></small></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Guided shipment builder</span><span class="l-ar">منشئ شحنات موجّه</span></b><small><span class="l-en">Shipper, consignee, vehicle class, cartons, category, weight and attachments in one flow.</span><span class="l-ar">المُرسِل والمستلم وفئة المركبة والكراتين والفئة والوزن والمرفقات في مسار واحد.</span></small></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Live map &amp; waybill</span><span class="l-ar">خريطة مباشرة وبوليصة</span></b><small><span class="l-en">Follow the route, call or chat the captain, download and share the waybill PDF.</span><span class="l-ar">تابع المسار، اتصل أو راسل الكابتن، وحمّل بوليصة الشحن وشاركها.</span></small></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Invoices that hold up</span><span class="l-ar">فواتير معتمدة</span></b><small><span class="l-en">Individual or commercial profiles, VAT number, e&#8209;invoice records and export.</span><span class="l-ar">ملفات أفراد أو منشآت، رقم ضريبي، سجلات فواتير إلكترونية وتصدير.</span></small></div></li>
+        </ul>
+      </div>
+      <div class="rail">
+        <figure><img src="screenshots/8.png" alt="Order list" loading="lazy" decoding="async"><figcaption><span class="l-en">Order List</span><span class="l-ar">قائمة الطلبات</span></figcaption></figure>
+        <figure><img src="screenshots/15.png" alt="New order" loading="lazy" decoding="async"><figcaption><span class="l-en">New Order</span><span class="l-ar">طلب جديد</span></figcaption></figure>
+        <figure><img src="screenshots/12.png" alt="Live map" loading="lazy" decoding="async"><figcaption><span class="l-en">Live Map</span><span class="l-ar">الخريطة المباشرة</span></figcaption></figure>
+        <figure><img src="screenshots/21.png" alt="Chat" loading="lazy" decoding="async"><figcaption><span class="l-en">Chat</span><span class="l-ar">المحادثة</span></figcaption></figure>
+        <figure><img src="screenshots/23.png" alt="Invoice list" loading="lazy" decoding="async"><figcaption><span class="l-en">Invoice List</span><span class="l-ar">قائمة الفواتير</span></figcaption></figure>
+      </div>
+    </div>
+
+    <!-- CAPTAIN -->
+    <div class="world" data-world="captain">
+      <div>
+        <h3><span class="l-en">The Captain</span><span class="l-ar">الكابتن</span></h3>
+        <p><span class="l-en">Register as an individual captain or as a delivery company with a fleet. Upload your licences, get verified, then work the task centre.</span><span class="l-ar">سجّل ككابتن فرد أو كشركة توصيل بأسطول. ارفع تراخيصك، وثّق حسابك، ثم ابدأ العمل من مركز المهام.</span></p>
+        <ul class="feat">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Task centre with SLA</span><span class="l-ar">مركز مهام بزمن ملزم</span></b><small><span class="l-en">New · Picking · Delivering queues, with an accept confirmation that spells out the deduction rules.</span><span class="l-ar">قوائم: جديد · جارٍ الاستلام · جارٍ التسليم، مع تأكيد قبول يوضّح قواعد الخصم.</span></small></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Barcode-verified pickup</span><span class="l-ar">استلام موثّق بالباركود</span></b><small><span class="l-en">Scan the order SN barcode to claim the package — no scan, no pickup.</span><span class="l-ar">امسح باركود رقم الطلب لاستلام الطرد — لا مسح، لا استلام.</span></small></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Settlements &amp; banking</span><span class="l-ar">تسويات وحساب بنكي</span></b><small><span class="l-en">Settlement list, deductions summary, IBAN details and a captain invoice per cycle.</span><span class="l-ar">قائمة تسويات، ملخّص الخصومات، بيانات الآيبان، وفاتورة كابتن لكل دورة.</span></small></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED4445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b><span class="l-en">Grades &amp; points</span><span class="l-ar">مستويات ونقاط</span></b><small><span class="l-en">Bronze, Silver and Gold tiers driven by a points record built from completed work.</span><span class="l-ar">برونزي وفضي وذهبي، تُحرّكها سجلّ نقاط مبني على العمل المُنجز.</span></small></div></li>
+        </ul>
+      </div>
+      <div class="rail">
+        <figure><img src="screenshots/26.png" alt="Join captain" loading="lazy" decoding="async"><figcaption><span class="l-en">Join Captain</span><span class="l-ar">انضم كابتن</span></figcaption></figure>
+        <figure><img src="screenshots/27.png" alt="Choose user style" loading="lazy" decoding="async"><figcaption><span class="l-en">Account Type</span><span class="l-ar">نوع الحساب</span></figcaption></figure>
+        <figure><img src="screenshots/28.png" alt="Company information" loading="lazy" decoding="async"><figcaption><span class="l-en">Company Info</span><span class="l-ar">بيانات الشركة</span></figcaption></figure>
+        <figure><img src="screenshots/30.png" alt="Fleet selection" loading="lazy" decoding="async"><figcaption><span class="l-en">Fleet Selection</span><span class="l-ar">اختيار الأسطول</span></figcaption></figure>
+        <figure><img src="screenshots/32.png" alt="Under review" loading="lazy" decoding="async"><figcaption><span class="l-en">Under Review</span><span class="l-ar">قيد المراجعة</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ JOURNEY ══════════════════ -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow on-light"><span class="l-en">Tracking No. 2923102034</span><span class="l-ar">رقم التتبّع ٢٩٢٣١٠٢٠٣٤</span></span>
+      <h2><span class="l-en">Follow one shipment,<br>screen by screen.</span><span class="l-ar">تابع شحنة واحدة،<br>شاشة بشاشة.</span></h2>
+      <p><span class="l-en">Seven checkpoints, thirty‑two real captures. Scroll and the route fills behind you — exactly the way the app draws its own order timeline. Tap any screen to open it full size.</span><span class="l-ar">سبع محطات، واثنتان وثلاثون لقطة حقيقية. مرّر ليمتلئ المسار خلفك — تماماً كما يرسم التطبيق خط زمن الطلب. اضغط أي شاشة لعرضها بحجمها الكامل.</span></p>
+    </div>
+
+    <div class="route-wrap" id="routeWrap">
+      <div class="route-line"><div class="route-fill" id="routeFill"></div></div>
+
+      <!-- STOP 1 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 01</span>
+          <h3><span class="l-en">First contact</span><span class="l-ar">اللقاء الأول</span></h3>
+        </div>
+        <p><span class="l-en">A navy splash carrying the mark, then three promises drawn in the brand's own flat illustration style — speed, reach and safety. Skippable in one tap, because returning users should never pay for a first&#8209;run tour.</span><span class="l-ar">شاشة بداية كحلية تحمل الشعار، ثم ثلاثة وعود مرسومة بأسلوب الرسم المسطّح الخاص بالهوية — السرعة والانتشار والأمان. قابلة للتخطّي بضغطة، لأن العائد لا يجب أن يدفع ثمن جولة التعريف.</span></p>
+        <div class="chips">
+          <span class="chip"><span class="l-en">Splash</span><span class="l-ar">شاشة البداية</span></span>
+          <span class="chip"><span class="l-en">3 onboarding slides</span><span class="l-ar">٣ شرائح تعريفية</span></span>
+          <span class="chip"><span class="l-en">Skip &amp; page dots</span><span class="l-ar">تخطّي ونقاط تنقّل</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/1.png" alt="Splash screen" loading="lazy" decoding="async"><figcaption><span class="l-en">Splash</span><span class="l-ar">شاشة البداية</span></figcaption></figure>
+          <figure><img src="screenshots/2.png" alt="Speed and accuracy" loading="lazy" decoding="async"><figcaption><span class="l-en">Speed &amp; Accuracy</span><span class="l-ar">السرعة والدقة</span></figcaption></figure>
+          <figure><img src="screenshots/3.png" alt="Delivery anywhere" loading="lazy" decoding="async"><figcaption><span class="l-en">Delivery Anywhere</span><span class="l-ar">التوصيل لكل مكان</span></figcaption></figure>
+          <figure><img src="screenshots/4.png" alt="Protection and safety" loading="lazy" decoding="async"><figcaption><span class="l-en">Protection &amp; Safety</span><span class="l-ar">الحماية والأمان</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- STOP 2 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 02</span>
+          <h3><span class="l-en">Identity in three screens</span><span class="l-ar">الهوية في ثلاث شاشات</span></h3>
+        </div>
+        <p><span class="l-en">Phone-first sign-up with a Gulf country selector, a code delivered over WhatsApp, then a password with the terms gate. Email and Google are offered as alternates for users who'd rather not hand over a number.</span><span class="l-ar">تسجيل يبدأ برقم الجوال مع منتقي دولة خليجية، ورمز يصل عبر واتساب، ثم كلمة مرور مع بوابة الشروط. والبريد وجوجل بديلان لمن لا يرغب بمشاركة رقمه.</span></p>
+        <div class="chips">
+          <span class="chip"><span class="l-en">WhatsApp OTP</span><span class="l-ar">رمز عبر واتساب</span></span>
+          <span class="chip"><span class="l-en">+966 country picker</span><span class="l-ar">منتقي مفتاح الدولة</span></span>
+          <span class="chip"><span class="l-en">Email · Google</span><span class="l-ar">بريد · جوجل</span></span>
+          <span class="chip"><span class="l-en">Terms gate</span><span class="l-ar">موافقة الشروط</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/5.png" alt="Register" loading="lazy" decoding="async"><figcaption><span class="l-en">Register</span><span class="l-ar">إنشاء حساب</span></figcaption></figure>
+          <figure><img src="screenshots/6.png" alt="Verification code" loading="lazy" decoding="async"><figcaption><span class="l-en">Verification Code</span><span class="l-ar">رمز التحقق</span></figcaption></figure>
+          <figure><img src="screenshots/7.png" alt="Create password" loading="lazy" decoding="async"><figcaption><span class="l-en">Create Password</span><span class="l-ar">كلمة المرور</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- STOP 3 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 03</span>
+          <h3><span class="l-en">Compose the shipment</span><span class="l-ar">تجهيز الشحنة</span></h3>
+        </div>
+        <p><span class="l-en">The New Order screen is a form that behaves like a checklist: tap to edit shipper, tap to edit consignee, choose a vehicle class, set carton count, category, weight and files. Addresses are picked on a map, not typed blind.</span><span class="l-ar">شاشة الطلب الجديد نموذج يتصرّف كقائمة تحقّق: اضغط لتعديل المُرسِل، واضغط لتعديل المستلم، واختر فئة المركبة، وحدّد عدد الكراتين والفئة والوزن والملفات. والعناوين تُختار من الخريطة لا تُكتب على العمياء.</span></p>
+        <div class="chips">
+          <span class="chip"><span class="l-en">Shipper &amp; consignee</span><span class="l-ar">المُرسِل والمستلم</span></span>
+          <span class="chip"><span class="l-en">4 vehicle classes</span><span class="l-ar">٤ فئات مركبات</span></span>
+          <span class="chip"><span class="l-en">Carton count</span><span class="l-ar">عدد الكراتين</span></span>
+          <span class="chip"><span class="l-en">Map address</span><span class="l-ar">عنوان من الخريطة</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/15.png" alt="New order" loading="lazy" decoding="async"><figcaption><span class="l-en">New Order</span><span class="l-ar">طلب جديد</span></figcaption></figure>
+          <figure><img src="screenshots/16.png" alt="Shipper information" loading="lazy" decoding="async"><figcaption><span class="l-en">Shipper Information</span><span class="l-ar">بيانات المُرسِل</span></figcaption></figure>
+          <figure><img src="screenshots/17.png" alt="Select vehicle type" loading="lazy" decoding="async"><figcaption><span class="l-en">Vehicle Type</span><span class="l-ar">نوع المركبة</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- STOP 4 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 04</span>
+          <h3><span class="l-en">Pay, then print</span><span class="l-ar">ادفع ثم اطبع</span></h3>
+        </div>
+        <p><span class="l-en">Mada, Visa/Mastercard or STC Pay — the three rails a Saudi customer actually reaches for. The summary restates category, weight, vehicle and amount before anything is charged, and the confirmation hands over a waybill to stick on the envelope.</span><span class="l-ar">مدى أو فيزا/ماستركارد أو STC Pay — القنوات الثلاث التي يستخدمها العميل السعودي فعلاً. ويعيد الملخّص عرض الفئة والوزن والمركبة والمبلغ قبل أي خصم، ثم يسلّمك التأكيد بوليصة شحن لتلصقها على الظرف.</span></p>
+        <div class="chips">
+          <span class="chip">Mada</span>
+          <span class="chip">Visa / Mastercard</span>
+          <span class="chip">STC Pay</span>
+          <span class="chip"><span class="l-en">Printable waybill</span><span class="l-ar">بوليصة قابلة للطباعة</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/18.png" alt="Online payment" loading="lazy" decoding="async"><figcaption><span class="l-en">Online Payment</span><span class="l-ar">الدفع الإلكتروني</span></figcaption></figure>
+          <figure><img src="screenshots/19.png" alt="Order confirmed" loading="lazy" decoding="async"><figcaption><span class="l-en">Confirmed + Waybill</span><span class="l-ar">التأكيد والبوليصة</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- STOP 5 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 05</span>
+          <h3><span class="l-en">Watch it move</span><span class="l-ar">راقبها وهي تتحرك</span></h3>
+        </div>
+        <p><span class="l-en">The order list splits by stage, and each card carries price, timestamp, weight, both addresses and the assigned captain. Open one and you get a numbered timeline; open the map and you get the live route with a one&#8209;tap contact.</span><span class="l-ar">تنقسم قائمة الطلبات حسب المرحلة، وتحمل كل بطاقة السعر والوقت والوزن والعنوانين والكابتن المكلّف. افتح أحدها لترى خطاً زمنياً مرقّماً، وافتح الخريطة لترى المسار المباشر مع اتصال بضغطة واحدة.</span></p>
+        <div class="chips">
+          <span class="chip"><span class="l-en">4 status tabs</span><span class="l-ar">٤ تبويبات حالة</span></span>
+          <span class="chip"><span class="l-en">Numbered timeline</span><span class="l-ar">خط زمني مرقّم</span></span>
+          <span class="chip"><span class="l-en">Live route</span><span class="l-ar">مسار مباشر</span></span>
+          <span class="chip"><span class="l-en">Share &amp; download</span><span class="l-ar">مشاركة وتحميل</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/8.png" alt="Order list new" loading="lazy" decoding="async"><figcaption><span class="l-en">New Orders</span><span class="l-ar">الطلبات الجديدة</span></figcaption></figure>
+          <figure><img src="screenshots/9.png" alt="Order detail" loading="lazy" decoding="async"><figcaption><span class="l-en">Awaiting Accept</span><span class="l-ar">بانتظار القبول</span></figcaption></figure>
+          <figure><img src="screenshots/10.png" alt="Waiting pick up" loading="lazy" decoding="async"><figcaption><span class="l-en">Waiting Pick Up</span><span class="l-ar">بانتظار الاستلام</span></figcaption></figure>
+          <figure><img src="screenshots/11.png" alt="Captain assigned" loading="lazy" decoding="async"><figcaption><span class="l-en">Captain Assigned</span><span class="l-ar">تعيين الكابتن</span></figcaption></figure>
+          <figure><img src="screenshots/12.png" alt="Route map" loading="lazy" decoding="async"><figcaption><span class="l-en">Route Map</span><span class="l-ar">خريطة المسار</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- STOP 6 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 06</span>
+          <h3><span class="l-en">Talk, don't guess</span><span class="l-ar">تحدّث بدل التخمين</span></h3>
+        </div>
+        <p><span class="l-en">Threads are pinned to an order, so the shipment card sits at the top of the conversation with both addresses. Send text, attach a file, or hold to record a voice note — with a waveform player, read receipts and a block control.</span><span class="l-ar">كل محادثة مرتبطة بطلب، فتظهر بطاقة الشحنة أعلى المحادثة بالعنوانين. أرسل نصاً أو أرفق ملفاً أو اضغط مطوّلاً لتسجيل رسالة صوتية — مع مشغّل موجي وإشعارات قراءة وإمكانية الحظر.</span></p>
+        <div class="chips">
+          <span class="chip"><span class="l-en">Voice notes</span><span class="l-ar">رسائل صوتية</span></span>
+          <span class="chip"><span class="l-en">Order-pinned threads</span><span class="l-ar">محادثات مرتبطة بالطلب</span></span>
+          <span class="chip"><span class="l-en">Attachments</span><span class="l-ar">مرفقات</span></span>
+          <span class="chip"><span class="l-en">Block user</span><span class="l-ar">حظر المستخدم</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/20.png" alt="Messages" loading="lazy" decoding="async"><figcaption><span class="l-en">Messages</span><span class="l-ar">الرسائل</span></figcaption></figure>
+          <figure><img src="screenshots/21.png" alt="Chat with voice notes" loading="lazy" decoding="async"><figcaption><span class="l-en">Chat &amp; Voice</span><span class="l-ar">المحادثة والصوت</span></figcaption></figure>
+        </div>
+      </article>
+
+      <!-- STOP 7 -->
+      <article class="stop rv">
+        <span class="stop-dot"></span>
+        <div class="stop-head">
+          <span class="stop-num">STOP 07</span>
+          <h3><span class="l-en">Delivered — now score it</span><span class="l-ar">تم التسليم — والآن قيّم</span></h3>
+        </div>
+        <p><span class="l-en">One star rating hides too much. JEDEX asks three: how the pick&#8209;up went, how the delivery went, and how the handover at the door felt — plus a free&#8209;text box for anything the stars miss.</span><span class="l-ar">التقييم بنجمة واحدة يخفي الكثير. جدكس يسأل ثلاثة أسئلة: كيف كان الاستلام، وكيف كان التوصيل، وكيف كان التسليم عند الباب — إضافة إلى خانة نصّية لما لا تلتقطه النجوم.</span></p>
+        <div class="chips">
+          <span class="chip"><span class="l-en">Pick Up · Delivery · Receipt</span><span class="l-ar">الاستلام · التوصيل · التسليم</span></span>
+          <span class="chip"><span class="l-en">Free-text feedback</span><span class="l-ar">ملاحظات نصية</span></span>
+          <span class="chip"><span class="l-en">Feeds captain grade</span><span class="l-ar">تغذّي مستوى الكابتن</span></span>
+        </div>
+        <div class="shots">
+          <figure><img src="screenshots/13.png" alt="Delivered orders" loading="lazy" decoding="async"><figcaption><span class="l-en">Delivered</span><span class="l-ar">تم التسليم</span></figcaption></figure>
+          <figure><img src="screenshots/14.png" alt="Rate the delivery" loading="lazy" decoding="async"><figcaption><span class="l-en">Three-Axis Rating</span><span class="l-ar">تقييم ثلاثي</span></figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FLEET ══════════════════ -->
+<section class="fleet" id="fleet">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow on-light"><span class="l-en">The Fleet</span><span class="l-ar">الأسطول</span></span>
+      <h2><span class="l-en">Right vehicle, right weight.</span><span class="l-ar">المركبة المناسبة للوزن المناسب.</span></h2>
+      <p><span class="l-en">Senders pick a class when they build the order; captains and companies tick every class they can actually serve during registration. The two lists have to meet before a task is ever offered.</span><span class="l-ar">يختار المُرسِل فئة عند إنشاء الطلب، ويؤشّر الكابتن أو الشركة على كل فئة يستطيع خدمتها فعلاً أثناء التسجيل. ولا تُعرض المهمة إلا حين تلتقي القائمتان.</span></p>
+    </div>
+    <div class="fleet-grid">
+      <div class="veh rv"><span class="tag">01</span><img src="assets/images/image_car/im_small_car.png" alt="Small car" loading="lazy"><h4><span class="l-en">Small Car</span><span class="l-ar">سيارة صغيرة</span></h4><p><span class="l-en">Simple and light shipments — documents, parcels, small boxes.</span><span class="l-ar">شحنات بسيطة وخفيفة — مستندات وطرود وصناديق صغيرة.</span></p></div>
+      <div class="veh rv"><span class="tag">02</span><img src="assets/images/image_car/im_medium_dina.png" alt="Dry Dina" loading="lazy"><h4><span class="l-en">Dry Dina</span><span class="l-ar">دينا جافة</span></h4><p><span class="l-en">Loads from 3.5 to 12 tons of ambient, non&#8209;chilled cargo.</span><span class="l-ar">حمولات من ٣٫٥ إلى ١٢ طناً من البضائع العادية غير المبرّدة.</span></p></div>
+      <div class="veh rv"><span class="tag">03</span><img src="assets/images/image_car/im_cold_dina.png" alt="Cold Dina" loading="lazy"><h4><span class="l-en">Cold Dina</span><span class="l-ar">دينا مبرّدة</span></h4><p><span class="l-en">Refrigerated body, 3.5 to 12 tons — for temperature&#8209;sensitive goods.</span><span class="l-ar">صندوق مبرّد من ٣٫٥ إلى ١٢ طناً — للبضائع الحسّاسة للحرارة.</span></p></div>
+      <div class="veh rv"><span class="tag">04</span><img src="assets/images/image_car/im_big_trailer.png" alt="Big Trailer" loading="lazy"><h4><span class="l-en">Big Trailer</span><span class="l-ar">تريلا كبيرة</span></h4><p><span class="l-en">Heavy freight and long haul across the Gulf corridors.</span><span class="l-ar">شحن ثقيل ومسافات طويلة عبر ممرّات الخليج.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ COVERAGE ══════════════════ -->
+<section class="coverage" id="coverage">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="l-en">Coverage</span><span class="l-ar">التغطية</span></span>
+      <h2><span class="l-en">We cover all regions<br>of the Arabian Gulf.</span><span class="l-ar">نغطّي كل مناطق<br>الخليج العربي.</span></h2>
+      <p><span class="l-en">Six markets are wired into the app — each with its own dial code, flag and address model, selectable at sign&#8209;up, in the order form and in the captain's service area.</span><span class="l-ar">ستّة أسواق مدمجة داخل التطبيق — لكلٍّ مفتاحه وعلمه ونموذج عنوانه، وتُختار عند التسجيل وفي نموذج الطلب وفي نطاق خدمة الكابتن.</span></p>
+    </div>
+    <div class="countries">
+      <div class="country rv"><img src="assets/images/icon_country/ic_sa.svg" alt=""><div><b><span class="l-en">Saudi Arabia</span><span class="l-ar">السعودية</span></b><small dir="ltr">+966</small></div></div>
+      <div class="country rv"><img src="assets/images/icon_country/ic_uae.svg" alt=""><div><b><span class="l-en">UAE</span><span class="l-ar">الإمارات</span></b><small dir="ltr">+971</small></div></div>
+      <div class="country rv"><img src="assets/images/icon_country/ic_kuwait.svg" alt=""><div><b><span class="l-en">Kuwait</span><span class="l-ar">الكويت</span></b><small dir="ltr">+965</small></div></div>
+      <div class="country rv"><img src="assets/images/icon_country/ic_qatar.svg" alt=""><div><b><span class="l-en">Qatar</span><span class="l-ar">قطر</span></b><small dir="ltr">+974</small></div></div>
+      <div class="country rv"><img src="assets/images/icon_country/ic_bahrain.svg" alt=""><div><b><span class="l-en">Bahrain</span><span class="l-ar">البحرين</span></b><small dir="ltr">+973</small></div></div>
+      <div class="country rv"><img src="assets/images/icon_country/ic_oman.svg" alt=""><div><b><span class="l-en">Oman</span><span class="l-ar">عُمان</span></b><small dir="ltr">+968</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CAPABILITIES ══════════════════ -->
+<section class="caps" id="caps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow on-light"><span class="l-en">Under the hood</span><span class="l-ar">تحت الغطاء</span></span>
+      <h2><span class="l-en">Twelve things it already does.</span><span class="l-ar">اثنا عشر أمراً ينجزها الآن.</span></h2>
+      <p><span class="l-en">Not a roadmap — every item here is a screen you can open in the build below.</span><span class="l-ar">ليست خطة مستقبلية — كل بند هنا شاشة يمكنك فتحها في النسخة أدناه.</span></p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h10"/></svg></div><h4><span class="l-en">Staged order pipeline</span><span class="l-ar">مسار طلبات بمراحل</span></h4><p><span class="l-en">Four live tabs with counters, slide&#8209;to&#8209;act rows and per&#8209;stage detail screens.</span><span class="l-ar">أربعة تبويبات حيّة بعدّادات وصفوف بإجراءات سحب وشاشات تفاصيل لكل مرحلة.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4><span class="l-en">Map address picking</span><span class="l-ar">اختيار العنوان بالخريطة</span></h4><p><span class="l-en">Search a location, drop a pin, confirm — for both pickup and delivery ends.</span><span class="l-ar">ابحث عن موقع، ثبّت الدبوس، وأكّد — لطرفَي الاستلام والتسليم.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14M7 5v14M11 5v10M15 5v14M19 5v14"/></svg></div><h4><span class="l-en">Barcode scanning</span><span class="l-ar">مسح الباركود</span></h4><p><span class="l-en">Captains scan the order serial to confirm a physical handover at pickup.</span><span class="l-ar">يمسح الكابتن الرقم التسلسلي لتأكيد التسليم الفعلي عند الاستلام.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 013 3v6a3 3 0 01-6 0V5a3 3 0 013-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/></svg></div><h4><span class="l-en">Voice messaging</span><span class="l-ar">رسائل صوتية</span></h4><p><span class="l-en">Record, waveform playback, scrub and delete — built on record + just_audio.</span><span class="l-ar">تسجيل وتشغيل موجي وتنقّل وحذف — مبنية على record و just_audio.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h3"/></svg></div><h4><span class="l-en">Waybill &amp; sharing</span><span class="l-ar">بوليصة ومشاركة</span></h4><p><span class="l-en">Download the waybill or push it into any app through the native share sheet.</span><span class="l-ar">حمّل البوليصة أو أرسلها لأي تطبيق عبر ورقة المشاركة الأصلية.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h4><span class="l-en">Three payment rails</span><span class="l-ar">ثلاث قنوات دفع</span></h4><p><span class="l-en">Mada, Visa/Mastercard and STC Pay, each with its own confirmation path.</span><span class="l-ar">مدى وفيزا/ماستركارد و STC Pay، ولكلٍّ مسار تأكيد خاص.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.8 8.2-8.4 9.6a2 2 0 01-1.2 0C6.8 20.2 3 17 3 12V6a2 2 0 011.4-1.9l7-2.2a2 2 0 011.2 0l7 2.2A2 2 0 0121 6z"/></svg></div><h4><span class="l-en">Document verification</span><span class="l-ar">توثيق المستندات</span></h4><p><span class="l-en">ID, driving licence, vehicle, insurance, business and traffic licences — PNG, JPG or PDF.</span><span class="l-ar">الهوية ورخصة القيادة والمركبة والتأمين والسجل والرخصة المرورية — PNG أو JPG أو PDF.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><h4><span class="l-en">Three-axis rating</span><span class="l-ar">تقييم ثلاثي المحاور</span></h4><p><span class="l-en">Pick&#8209;up, delivery and receipt scored separately, feeding the captain's grade.</span><span class="l-ar">الاستلام والتوصيل والتسليم تُقيَّم منفصلة، وتغذّي مستوى الكابتن.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg></div><h4><span class="l-en">Company accounts</span><span class="l-ar">حسابات الشركات</span></h4><p><span class="l-en">Delivery companies register a fleet and manage their team from the web portal.</span><span class="l-ar">تسجّل شركات التوصيل أسطولها وتدير فريقها من البوابة الإلكترونية.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h4><span class="l-en">Settlement engine</span><span class="l-ar">محرّك التسويات</span></h4><p><span class="l-en">Sales, commission, VAT, timeout deductions and net settlement, itemised per cycle.</span><span class="l-ar">المبيعات والعمولة والضريبة وخصومات التأخير وصافي التسوية، مفصّلة لكل دورة.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4><span class="l-en">SLA countdowns</span><span class="l-ar">عدّادات الالتزام</span></h4><p><span class="l-en">Three hours to pick up, three to deliver — with an automatic deduction beyond it.</span><span class="l-ar">ثلاث ساعات للاستلام وثلاث للتسليم — وخصم تلقائي بعدها.</span></p></div>
+      <div class="cap rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 8a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1a2 2 0 01-2 2M5 8v11a2 2 0 002 2h10a2 2 0 002-2V8M10 12h4"/></svg></div><h4><span class="l-en">Return orders</span><span class="l-ar">طلبات الإرجاع</span></h4><p><span class="l-en">A blocking queue: no new task can be accepted while a return is still open.</span><span class="l-ar">قائمة تُوقف العمل: لا يمكن قبول مهمة جديدة وطلب إرجاع ما زال مفتوحاً.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ INVOICE / COMPLIANCE ══════════════════ -->
+<section class="invoice-sec" id="billing">
+  <div class="wrap">
+    <div class="inv-grid">
+      <div class="rv">
+        <span class="eyebrow"><span class="l-en">Billing &amp; Compliance</span><span class="l-ar">الفوترة والامتثال</span></span>
+        <h2 style="font-size:clamp(28px,4.4vw,50px);margin:22px 0 18px"><span class="l-en">The paperwork is<br>part of the product.</span><span class="l-ar">الأوراق الرسمية<br>جزء من المنتج.</span></h2>
+        <p style="color:var(--on-dark-dim);font-size:16px;max-width:56ch">
+          <span class="l-en">Every completed order produces a tax invoice on both sides of the transaction — the customer's invoice from JEDEX, and the captain's invoice showing sales, the JEDEX commission, VAT and net settlement. Profiles can be individual or commercial, with a VAT number, commercial register, city, neighbourhood, street, building and post code captured up front.</span>
+          <span class="l-ar">كل طلب مكتمل يُنتج فاتورة ضريبية على طرفَي العملية — فاتورة العميل من جدكس، وفاتورة الكابتن التي تُظهر المبيعات وعمولة جدكس والضريبة وصافي التسوية. والملفات إمّا فرد أو منشأة تجارية، مع رقم ضريبي وسجل تجاري ومدينة وحي وشارع ورقم مبنى ورمز بريدي تُلتقط مسبقاً.</span>
+        </p>
+        <div class="paylogos">
+          <div><img src="assets/images/profile/im_mada.png" alt="Mada" loading="lazy"></div>
+          <div><img src="assets/images/profile/im_visa.png" alt="Visa" loading="lazy"></div>
+          <div><img src="assets/images/profile/im_stc_pay.png" alt="STC Pay" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="waybill">
+          <div class="wb-top">
+            <svg viewBox="0 0 248 108" style="height:26px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M23.0362 15.7273H32.9155V48.6889C32.9155 51.7358 32.2307 54.3826 30.8612 56.6293C29.507 58.8759 27.6219 60.6071 25.206 61.8228C22.79 63.0385 19.9817 63.6463 16.7809 63.6463C13.9341 63.6463 11.3488 63.1462 9.02521 62.146C6.71697 61.1303 4.88577 59.5915 3.53161 57.5295C2.17744 55.4521 1.50805 52.8437 1.52344 49.7045H11.4719C11.5027 50.951 11.7566 52.0205 12.2337 52.913C12.7261 53.7901 13.3955 54.4672 14.2418 54.9442C15.1036 55.4059 16.1192 55.6367 17.2887 55.6367C18.5198 55.6367 19.5585 55.3751 20.4048 54.8519C21.2666 54.3133 21.9206 53.5285 22.3668 52.4975C22.8131 51.4665 23.0362 50.197 23.0362 48.6889V15.7273Z" fill="#fff"/>
+              <path d="M50.1087 63V15.7273H81.9624V23.9677H60.1033V35.2319H80.3235V43.4723H60.1033V54.7596H82.0547V63H50.1087Z" fill="#fff"/>
+              <path d="M214.48 15.7273L224.013 31.8388H224.382L233.962 15.7273H245.249L230.822 39.3636L245.572 63H234.077L224.382 46.8654H224.013L214.319 63H202.87L217.665 39.3636L203.147 15.7273H214.48Z" fill="#ED4445"/>
+              <path d="M156.109 63V15.7273H187.962V23.9677H166.103V35.2319H186.324V43.4723H166.103V54.7596H188.055V63H156.109Z" fill="#ED4445"/>
+              <path d="M115.866 63H99.1087V15.7273H116.005C120.76 15.7273 124.853 16.6736 128.285 18.5664C131.716 20.4438 134.355 23.1444 136.202 26.6683C138.064 30.1922 138.995 34.4086 138.995 39.3175C138.995 44.2417 138.064 48.4735 136.202 52.0128C134.355 55.5521 131.701 58.2681 128.239 60.1609C124.792 62.0536 120.668 63 115.866 63ZM109.103 54.4364H115.451C118.406 54.4364 120.891 53.9132 122.907 52.8668C124.938 51.805 126.461 50.1662 127.477 47.9503C128.508 45.719 129.023 42.8414 129.023 39.3175C129.023 35.8243 128.508 32.9698 127.477 30.7539C126.461 28.538 124.946 26.9068 122.93 25.8604C120.914 24.814 118.429 24.2908 115.474 24.2908H109.103V54.4364Z" fill="#ED4445"/>
+            </svg>
+            <small dir="ltr">TAX INVOICE</small>
+          </div>
+          <div class="wb-perf"></div>
+          <div class="wb-body">
+            <div class="wb-row"><span><span class="l-en">Invoice Number</span><span class="l-ar">رقم الفاتورة</span></span><b dir="ltr" class="mono">2023102034567886</b></div>
+            <div class="wb-row"><span><span class="l-en">Issue Date</span><span class="l-ar">تاريخ الإصدار</span></span><b dir="ltr" class="mono">07.03.2023</b></div>
+            <div class="wb-row"><span><span class="l-en">Service</span><span class="l-ar">الخدمة</span></span><b><span class="l-en">Delivery — Small Car</span><span class="l-ar">توصيل — سيارة صغيرة</span></b></div>
+            <div class="wb-row"><span><span class="l-en">Excluding VAT</span><span class="l-ar">قبل الضريبة</span></span><b dir="ltr" class="mono">260.87 SAR</b></div>
+            <div class="wb-row"><span><span class="l-en">Total VAT (15%)</span><span class="l-ar">إجمالي الضريبة (١٥٪)</span></span><b dir="ltr" class="mono">39.13 SAR</b></div>
+            <div class="wb-row"><span><span class="l-en">JEDEX Commission</span><span class="l-ar">عمولة جدكس</span></span><b dir="ltr" class="mono">included</b></div>
+            <div class="wb-total">
+              <span style="font-size:13px;color:var(--gray)"><span class="l-en">Total Invoice Amount</span><span class="l-ar">إجمالي مبلغ الفاتورة</span></span>
+              <b dir="ltr" class="mono">300.00 SAR</b>
+            </div>
+            <div class="barcode" aria-hidden="true"></div>
+            <div class="wb-code" dir="ltr">2923102034</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail rv" style="margin-top:clamp(44px,6vw,72px)">
+      <figure><img src="screenshots/22.png" alt="Profile" loading="lazy" decoding="async"><figcaption><span class="l-en">Profile</span><span class="l-ar">الملف الشخصي</span></figcaption></figure>
+      <figure><img src="screenshots/23.png" alt="Invoice list" loading="lazy" decoding="async"><figcaption><span class="l-en">Invoice List</span><span class="l-ar">قائمة الفواتير</span></figcaption></figure>
+      <figure><img src="screenshots/24.png" alt="Commercial invoice data" loading="lazy" decoding="async"><figcaption><span class="l-en">Commercial Profile</span><span class="l-ar">ملف منشأة تجارية</span></figcaption></figure>
+      <figure><img src="screenshots/25.png" alt="Individual invoice data" loading="lazy" decoding="async"><figcaption><span class="l-en">Individual Profile</span><span class="l-ar">ملف فرد</span></figcaption></figure>
+      <figure><img src="screenshots/31.png" alt="Country and terms" loading="lazy" decoding="async"><figcaption><span class="l-en">Country &amp; Terms</span><span class="l-ar">الدولة والشروط</span></figcaption></figure>
+      <figure><img src="screenshots/29.png" alt="Document upload" loading="lazy" decoding="async"><figcaption><span class="l-en">Document Upload</span><span class="l-ar">رفع المستندات</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GRADES ══════════════════ -->
+<section class="grades" id="grades">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow on-light"><span class="l-en">Captain Grades</span><span class="l-ar">مستويات الكباتن</span></span>
+      <h2><span class="l-en">Good work compounds.</span><span class="l-ar">العمل الجيّد يتراكم.</span></h2>
+      <p><span class="l-en">Completed orders and customer ratings feed a points record. Points move the captain between tiers, and the tier decides what the task centre offers next.</span><span class="l-ar">الطلبات المكتملة وتقييمات العملاء تغذّي سجلّ النقاط. والنقاط تنقل الكابتن بين المستويات، والمستوى يحدّد ما يعرضه مركز المهام لاحقاً.</span></p>
+    </div>
+    <div class="grade-grid">
+      <div class="grade g1 rv"><div class="medal">1</div><h4><span class="l-en">Gold</span><span class="l-ar">ذهبي</span></h4><p><span class="l-en">Top tier — highest points balance, priority access to the freshest tasks in the centre.</span><span class="l-ar">المستوى الأعلى — أعلى رصيد نقاط وأولوية الوصول لأحدث المهام في المركز.</span></p></div>
+      <div class="grade g2 rv"><div class="medal">2</div><h4><span class="l-en">Silver</span><span class="l-ar">فضي</span></h4><p><span class="l-en">Consistent delivery record with a healthy rating average across all three axes.</span><span class="l-ar">سجل توصيل منتظم بمعدّل تقييم جيّد على المحاور الثلاثة.</span></p></div>
+      <div class="grade g3 rv"><div class="medal">3</div><h4><span class="l-en">Bronze</span><span class="l-ar">برونزي</span></h4><p><span class="l-en">Entry tier for newly verified captains — the starting point of the points record.</span><span class="l-ar">مستوى البداية للكباتن المُوثّقين حديثاً — نقطة انطلاق سجلّ النقاط.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GALLERY ══════════════════ -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="l-en">The Complete Set</span><span class="l-ar">المجموعة الكاملة</span></span>
+      <h2><span class="l-en">All 32 screens.<br>Untouched.</span><span class="l-ar">٣٢ شاشة كاملة.<br>كما هي.</span></h2>
+      <p><span class="l-en">Straight from the simulator, no retouching, no mockup frames added. Hover to pause the belt, click any screen to inspect it at full resolution.</span><span class="l-ar">مباشرة من المحاكي، بلا تعديل ولا إطارات مضافة. مرّر المؤشّر لإيقاف الشريط، واضغط أي شاشة لفحصها بدقّتها الكاملة.</span></p>
+    </div>
+  </div>
+
+  <div class="marquee"><div class="m-track" id="mq1"></div></div>
+  <div class="marquee"><div class="m-track rev" id="mq2"></div></div>
+
+  <div class="wrap">
+    <div class="grid-all" id="gridAll"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ TECH ══════════════════ -->
+<section class="tech" id="tech">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="l-en">Engineering</span><span class="l-ar">الهندسة</span></span>
+      <h2><span class="l-en">One Flutter codebase,<br>two platforms, two languages.</span><span class="l-ar">كود فلاتر واحد،<br>منصّتان ولغتان.</span></h2>
+      <p><span class="l-en">Feature&#8209;first architecture — <code style="font-family:var(--font-en);color:var(--red)">features/{auth, on_boarding, main/individual, main/captain}</code> — each with its own data, domain, model and views layers, and a Cubit per concern registered once in <code style="font-family:var(--font-en);color:var(--red)">AppConfig</code>.</span><span class="l-ar">معمارية قائمة على الميزات — <code style="font-family:var(--font-en);color:var(--red)">features/{auth, on_boarding, main/individual, main/captain}</code> — لكل ميزة طبقات البيانات والنطاق والنماذج والواجهات، مع Cubit لكل اهتمام يُسجَّل مرة واحدة في <code style="font-family:var(--font-en);color:var(--red)">AppConfig</code>.</span></p>
+    </div>
+
+    <div class="pk rv">
+      <span>Flutter 3</span><span>Dart 3</span><span>flutter_bloc · Cubit</span><span>flutter_screenutil</span>
+      <span>flutter_svg</span><span>flutter_localizations · intl</span><span>pinput</span><span>ai_barcode_scanner</span>
+      <span>just_audio</span><span>record</span><span>audioplayers</span><span>stop_watch_timer</span>
+      <span>flutter_slidable</span><span>flutter_rating_bar</span><span>expandable_page_view</span><span>image_picker</span>
+      <span>file_picker</span><span>share_plus</span><span>url_launcher</span><span>permission_handler</span>
+      <span>connectivity_plus</span><span>lottie</span><span>flutter_picker</span><span>dotted_dashed_line</span>
+    </div>
+
+    <div class="spec rv">
+      <div><small><span class="l-en">Architecture</span><span class="l-ar">المعمارية</span></small><b>Feature-first + Cubit</b></div>
+      <div><small><span class="l-en">Localization</span><span class="l-ar">التعريب</span></small><b>ARB · ar / en · full RTL</b></div>
+      <div><small><span class="l-en">Typography</span><span class="l-ar">الخطوط</span></small><b>Poppins · Noto Sans Arabic</b></div>
+      <div><small><span class="l-en">Brand Colour</span><span class="l-ar">لون الهوية</span></small><b dir="ltr">#0E2944 · #ED4445</b></div>
+      <div><small><span class="l-en">Min Android</span><span class="l-ar">أقل إصدار أندرويد</span></small><b>7.0 · API 24</b></div>
+      <div><small><span class="l-en">Target SDK</span><span class="l-ar">الإصدار المستهدف</span></small><b>Android 15 · API 35</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ DOWNLOAD ══════════════════ -->
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="dl-card rv">
+      <div>
+        <span class="eyebrow"><span class="l-en">Try it on your phone</span><span class="l-ar">جرّبه على جوالك</span></span>
+        <h2><span class="l-en">Take JEDEX for a run.</span><span class="l-ar">خُذ جدكس في جولة.</span></h2>
+        <p><span class="l-en">This is the signed release build straight out of the project — the same binary the screenshots above were captured from. Install it on any Android device and walk every screen yourself.</span><span class="l-ar">هذه نسخة الإصدار الموقّعة مباشرة من المشروع — نفس الملف الذي التُقطت منه الصور أعلاه. ثبّتها على أي جهاز أندرويد وتجوّل بين كل الشاشات بنفسك.</span></p>
+
+        <div class="dl-meta">
+          <div><small><span class="l-en">Version</span><span class="l-ar">الإصدار</span></small><b dir="ltr">1.0.0 (build 1)</b></div>
+          <div><small><span class="l-en">File Size</span><span class="l-ar">حجم الملف</span></small><b dir="ltr">90 MB · APK</b></div>
+          <div><small><span class="l-en">Requires</span><span class="l-ar">المتطلبات</span></small><b dir="ltr">Android 7.0+</b></div>
+          <div><small><span class="l-en">Package</span><span class="l-ar">اسم الحزمة</span></small><b dir="ltr" style="font-size:13px">com.example.jedex_app</b></div>
+        </div>
+      </div>
+
+      <div class="dl-big">
+        <div class="qr-head">
+          <b><span class="l-en">Scan to install</span><span class="l-ar">امسح للتثبيت</span></b>
+          <span><span class="l-en">Point your phone camera at the code — the APK downloads straight to your device.</span><span class="l-ar">وجّه كاميرا جوالك نحو الرمز — وسيبدأ تنزيل التطبيق على جهازك مباشرة.</span></span>
+        </div>
+
+        <div class="qr-card">
+          <svg viewBox="0 0 45 45" width="100%" height="100%" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#fff" d="M0 0h45v45h-45z"/><path class="qrline" stroke="#0e2944" d="M2 2.5h7m1 0h1m1 0h2m3 0h3m2 0h1m1 0h2m1 0h1m5 0h2m1 0h7m-41 1h1m5 0h1m1 0h2m2 0h6m2 0h1m1 0h1m1 0h5m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h2m8 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m4 0h1m1 0h3m1 0h2m7 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m8 0h3m1 0h4m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h3m1 0h2m2 0h2m5 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m4 0h1m5 0h2m1 0h1m1 0h4m4 0h1m-31 1h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m2 0h4m3 0h1m3 0h3m2 0h3m-37 1h2m1 0h1m2 0h2m1 0h1m3 0h1m1 0h1m3 0h1m1 0h1m2 0h5m1 0h3m1 0h3m-41 1h1m1 0h1m2 0h2m2 0h6m1 0h1m10 0h2m1 0h1m1 0h2m1 0h2m-36 1h4m3 0h1m1 0h2m5 0h1m2 0h3m1 0h2m1 0h2m1 0h4m1 0h3m2 0h1m-41 1h3m1 0h3m6 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h2m-39 1h1m1 0h2m3 0h2m3 0h1m1 0h1m2 0h1m1 0h3m3 0h3m4 0h2m2 0h1m1 0h3m-41 1h8m4 0h5m2 0h5m1 0h4m1 0h2m1 0h1m2 0h3m-39 1h1m1 0h2m6 0h1m1 0h3m6 0h1m2 0h1m1 0h2m2 0h3m1 0h1m1 0h2m2 0h1m-40 1h2m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m4 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h1m-37 1h1m2 0h2m3 0h1m4 0h2m1 0h4m4 0h2m1 0h2m1 0h3m1 0h3m-41 1h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m6 0h1m2 0h4m2 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m4 0h4m1 0h3m2 0h2m1 0h3m1 0h2m1 0h1m-39 1h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m2 0h4m4 0h1m3 0h1m1 0h1m-39 1h2m1 0h1m3 0h2m4 0h2m2 0h2m1 0h5m3 0h7m1 0h2m1 0h2m-41 1h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m2 0h1m1 0h4m1 0h1m-38 1h3m1 0h1m3 0h2m1 0h4m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-34 1h1m3 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m3 0h3m-40 1h6m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m4 0h1m3 0h1m1 0h2m1 0h5m1 0h2m-41 1h2m2 0h1m1 0h1m1 0h3m2 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-37 1h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m7 0h3m2 0h7m2 0h1m-40 1h1m1 0h5m2 0h2m5 0h4m5 0h1m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m-41 1h3m2 0h1m1 0h1m1 0h1m3 0h6m4 0h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-41 1h1m2 0h1m2 0h2m1 0h3m4 0h1m1 0h1m1 0h3m1 0h3m2 0h2m1 0h3m4 0h1m-40 1h1m2 0h1m3 0h1m1 0h1m3 0h4m4 0h6m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m-41 1h1m5 0h2m1 0h1m1 0h1m1 0h1m2 0h3m3 0h1m2 0h1m2 0h2m2 0h7m1 0h1m-33 1h1m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m3 0h2m1 0h2m-41 1h7m2 0h2m1 0h2m1 0h4m1 0h1m2 0h2m1 0h3m1 0h3m1 0h1m1 0h2m-38 1h1m5 0h1m2 0h3m2 0h1m3 0h2m1 0h5m1 0h2m2 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m4 0h3m3 0h2m1 0h2m3 0h1m2 0h1m1 0h5m1 0h1m-39 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m4 0h1m3 0h2m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h2m2 0h3m3 0h3m2 0h7m2 0h1m-40 1h1m5 0h1m2 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m5 0h1m3 0h1m2 0h1m-40 1h7m6 0h2m2 0h2m1 0h5m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1"/></svg>
+          <img class="qr-logo" src="assets/images/ic_app.png" alt="">
+        </div>
+
+        <div class="qr-or"><span class="l-en">or</span><span class="l-ar">أو</span></div>
+
+        <a class="btn btn-primary" href="https://github.com/mhammedkh20/jedex-express/releases/download/v1.0.0/JEDEX-Express-v1.0.0.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span><span class="l-en">Download the APK</span><span class="l-ar">تحميل ملف APK</span></span>
+        </a>
+        <p class="dl-warn">
+          <span class="l-en">Android may ask you to allow installs from unknown sources — this build is not distributed through Google Play.</span>
+          <span class="l-ar">قد يطلب أندرويد السماح بالتثبيت من مصادر غير معروفة — هذه النسخة غير موزّعة عبر متجر جوجل بلاي.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <svg viewBox="0 0 248 108" xmlns="http://www.w3.org/2000/svg" aria-label="JEDEX Express">
+          <path d="M23.0362 15.7273H32.9155V48.6889C32.9155 51.7358 32.2307 54.3826 30.8612 56.6293C29.507 58.8759 27.6219 60.6071 25.206 61.8228C22.79 63.0385 19.9817 63.6463 16.7809 63.6463C13.9341 63.6463 11.3488 63.1462 9.02521 62.146C6.71697 61.1303 4.88577 59.5915 3.53161 57.5295C2.17744 55.4521 1.50805 52.8437 1.52344 49.7045H11.4719C11.5027 50.951 11.7566 52.0205 12.2337 52.913C12.7261 53.7901 13.3955 54.4672 14.2418 54.9442C15.1036 55.4059 16.1192 55.6367 17.2887 55.6367C18.5198 55.6367 19.5585 55.3751 20.4048 54.8519C21.2666 54.3133 21.9206 53.5285 22.3668 52.4975C22.8131 51.4665 23.0362 50.197 23.0362 48.6889V15.7273Z" fill="#fff"/>
+          <path d="M50.1087 63V15.7273H81.9624V23.9677H60.1033V35.2319H80.3235V43.4723H60.1033V54.7596H82.0547V63H50.1087Z" fill="#fff"/>
+          <path d="M214.48 15.7273L224.013 31.8388H224.382L233.962 15.7273H245.249L230.822 39.3636L245.572 63H234.077L224.382 46.8654H224.013L214.319 63H202.87L217.665 39.3636L203.147 15.7273H214.48Z" fill="#ED4445"/>
+          <path d="M156.109 63V15.7273H187.962V23.9677H166.103V35.2319H186.324V43.4723H166.103V54.7596H188.055V63H156.109Z" fill="#ED4445"/>
+          <path d="M115.866 63H99.1087V15.7273H116.005C120.76 15.7273 124.853 16.6736 128.285 18.5664C131.716 20.4438 134.355 23.1444 136.202 26.6683C138.064 30.1922 138.995 34.4086 138.995 39.3175C138.995 44.2417 138.064 48.4735 136.202 52.0128C134.355 55.5521 131.701 58.2681 128.239 60.1609C124.792 62.0536 120.668 63 115.866 63ZM109.103 54.4364H115.451C118.406 54.4364 120.891 53.9132 122.907 52.8668C124.938 51.805 126.461 50.1662 127.477 47.9503C128.508 45.719 129.023 42.8414 129.023 39.3175C129.023 35.8243 128.508 32.9698 127.477 30.7539C126.461 28.538 124.946 26.9068 122.93 25.8604C120.914 24.814 118.429 24.2908 115.474 24.2908H109.103V54.4364Z" fill="#ED4445"/>
+          <path d="M169.761 103V88.4545H178.54V90.017H171.523V94.9318H178.085V96.4943H171.523V101.438H178.653V103H169.761ZM182.737 92.0909L185.351 96.5511L187.964 92.0909H189.896L186.374 97.5455L189.896 103H187.964L185.351 98.767L182.737 103H180.805L184.271 97.5455L180.805 92.0909H182.737ZM192.288 107.091V92.0909H193.907V93.8239H194.106C194.229 93.6345 194.4 93.393 194.618 93.0994C194.84 92.8011 195.157 92.536 195.569 92.304C195.986 92.0672 196.549 91.9489 197.26 91.9489C198.178 91.9489 198.988 92.1785 199.689 92.6378C200.389 93.0971 200.936 93.7481 201.329 94.5909C201.722 95.4337 201.919 96.428 201.919 97.5739C201.919 98.7292 201.722 99.7306 201.329 100.578C200.936 101.421 200.392 102.074 199.696 102.538C199 102.998 198.197 103.227 197.288 103.227C196.587 103.227 196.026 103.111 195.605 102.879C195.183 102.643 194.859 102.375 194.632 102.077C194.404 101.774 194.229 101.523 194.106 101.324H193.964V107.091H192.288ZM193.936 97.5455C193.936 98.3693 194.056 99.0961 194.298 99.7259C194.539 100.351 194.892 100.841 195.356 101.196C195.82 101.546 196.388 101.722 197.061 101.722C197.761 101.722 198.346 101.537 198.815 101.168C199.288 100.794 199.644 100.292 199.88 99.6619C200.122 99.0275 200.243 98.322 200.243 97.5455C200.243 96.7784 200.124 96.0871 199.887 95.4716C199.655 94.8513 199.303 94.3613 198.829 94.0014C198.36 93.6368 197.771 93.4545 197.061 93.4545C196.379 93.4545 195.806 93.6274 195.342 93.973C194.878 94.3139 194.528 94.7921 194.291 95.4077C194.054 96.0185 193.936 96.7311 193.936 97.5455ZM204.475 103V92.0909H206.095V93.7386H206.208C206.407 93.1989 206.767 92.7609 207.288 92.4247C207.809 92.0885 208.396 91.9205 209.049 91.9205C209.172 91.9205 209.326 91.9228 209.511 91.9276C209.696 91.9323 209.835 91.9394 209.93 91.9489V93.6534C209.873 93.6392 209.743 93.6179 209.539 93.5895C209.341 93.5563 209.13 93.5398 208.907 93.5398C208.377 93.5398 207.904 93.651 207.487 93.8736C207.075 94.0914 206.748 94.3944 206.507 94.7827C206.27 95.1662 206.152 95.6042 206.152 96.0966V103H204.475ZM216.159 103.227C215.108 103.227 214.201 102.995 213.439 102.531C212.681 102.062 212.096 101.409 211.684 100.571C211.277 99.7282 211.074 98.7481 211.074 97.6307C211.074 96.5133 211.277 95.5284 211.684 94.6761C212.096 93.8191 212.669 93.1515 213.403 92.6733C214.142 92.1903 215.003 91.9489 215.988 91.9489C216.556 91.9489 217.118 92.0436 217.672 92.233C218.225 92.4223 218.73 92.7301 219.184 93.1562C219.639 93.5777 220.001 94.1364 220.271 94.8324C220.541 95.5284 220.676 96.3854 220.676 97.4034V98.1136H212.267V96.6648H218.971C218.971 96.0492 218.848 95.5 218.602 95.017C218.36 94.5341 218.015 94.1529 217.565 93.8736C217.12 93.5942 216.594 93.4545 215.988 93.4545C215.321 93.4545 214.743 93.6203 214.255 93.9517C213.772 94.2784 213.401 94.7045 213.14 95.2301C212.88 95.7557 212.75 96.3191 212.75 96.9205V97.8864C212.75 98.7102 212.892 99.4086 213.176 99.9815C213.465 100.55 213.865 100.983 214.376 101.281C214.887 101.575 215.482 101.722 216.159 101.722C216.599 101.722 216.997 101.66 217.352 101.537C217.712 101.409 218.022 101.22 218.282 100.969C218.543 100.713 218.744 100.396 218.886 100.017L220.505 100.472C220.335 101.021 220.048 101.504 219.646 101.92C219.243 102.332 218.746 102.654 218.154 102.886C217.563 103.114 216.897 103.227 216.159 103.227ZM230.953 94.5341L229.447 94.9602C229.352 94.7093 229.213 94.4654 229.028 94.2287C228.848 93.9872 228.602 93.7884 228.289 93.6321C227.977 93.4759 227.577 93.3977 227.089 93.3977C226.422 93.3977 225.865 93.5516 225.42 93.8594C224.98 94.1624 224.76 94.5483 224.76 95.017C224.76 95.4337 224.911 95.7628 225.214 96.0043C225.517 96.2457 225.991 96.447 226.635 96.608L228.254 97.0057C229.229 97.2424 229.956 97.6046 230.434 98.0923C230.913 98.5753 231.152 99.1979 231.152 99.9602C231.152 100.585 230.972 101.144 230.612 101.636C230.257 102.129 229.76 102.517 229.12 102.801C228.481 103.085 227.738 103.227 226.89 103.227C225.778 103.227 224.857 102.986 224.127 102.503C223.398 102.02 222.937 101.314 222.743 100.386L224.333 99.9886C224.485 100.576 224.771 101.016 225.193 101.31C225.619 101.603 226.175 101.75 226.862 101.75C227.643 101.75 228.263 101.584 228.723 101.253C229.187 100.917 229.419 100.514 229.419 100.045C229.419 99.6667 229.286 99.3494 229.021 99.0938C228.756 98.8333 228.349 98.6392 227.799 98.5114L225.981 98.0852C224.982 97.8485 224.248 97.4815 223.779 96.9844C223.315 96.4825 223.083 95.8551 223.083 95.1023C223.083 94.4867 223.256 93.9422 223.602 93.4688C223.952 92.9953 224.428 92.6236 225.029 92.3537C225.636 92.0838 226.322 91.9489 227.089 91.9489C228.169 91.9489 229.016 92.1856 229.632 92.6591C230.252 93.1326 230.692 93.7576 230.953 94.5341ZM241.402 94.5341L239.896 94.9602C239.802 94.7093 239.662 94.4654 239.477 94.2287C239.297 93.9872 239.051 93.7884 238.739 93.6321C238.426 93.4759 238.026 93.3977 237.538 93.3977C236.871 93.3977 236.314 93.5516 235.869 93.8594C235.429 94.1624 235.209 94.5483 235.209 95.017C235.209 95.4337 235.36 95.7628 235.663 96.0043C235.966 96.2457 236.44 96.447 237.084 96.608L238.703 97.0057C239.679 97.2424 240.405 97.6046 240.884 98.0923C241.362 98.5753 241.601 99.1979 241.601 99.9602C241.601 100.585 241.421 101.144 241.061 101.636C240.706 102.129 240.209 102.517 239.57 102.801C238.93 103.085 238.187 103.227 237.339 103.227C236.227 103.227 235.306 102.986 234.577 102.503C233.848 102.02 233.386 101.314 233.192 100.386L234.783 99.9886C234.934 100.576 235.221 101.016 235.642 101.31C236.068 101.603 236.625 101.75 237.311 101.75C238.092 101.75 238.713 101.584 239.172 101.253C239.636 100.917 239.868 100.514 239.868 100.045C239.868 99.6667 239.735 99.3494 239.47 99.0938C239.205 98.8333 238.798 98.6392 238.249 98.5114L236.43 98.0852C235.431 97.8485 234.697 97.4815 234.229 96.9844C233.765 96.4825 233.533 95.8551 233.533 95.1023C233.533 94.4867 233.705 93.9422 234.051 93.4688C234.402 92.9953 234.877 92.6236 235.479 92.3537C236.085 92.0838 236.771 91.9489 237.538 91.9489C238.618 91.9489 239.465 92.1856 240.081 92.6591C240.701 93.1326 241.142 93.7576 241.402 94.5341Z" fill="#fff"/>
+          <path d="M0 96L152 96" stroke="#fff" stroke-width="3" stroke-miterlimit="10"/>
+        </svg>
+        <p><span class="l-en">A two&#8209;sided delivery platform for the Arabian Gulf — built with Flutter for iOS and Android.</span><span class="l-ar">منصّة توصيل ثنائية الجانب للخليج العربي — مبنية بفلاتر لأنظمة آيفون وأندرويد.</span></p>
+      </div>
+
+      <div class="foot-links">
+        <div>
+          <h5><span class="l-en">Explore</span><span class="l-ar">تصفّح</span></h5>
+          <a href="#overview"><span class="l-en">Overview</span><span class="l-ar">نظرة عامة</span></a>
+          <a href="#journey"><span class="l-en">The Journey</span><span class="l-ar">رحلة الشحنة</span></a>
+          <a href="#gallery"><span class="l-en">All Screens</span><span class="l-ar">كل الشاشات</span></a>
+          <a href="#tech"><span class="l-en">Tech Stack</span><span class="l-ar">التقنيات</span></a>
+        </div>
+        <div>
+          <h5><span class="l-en">Product</span><span class="l-ar">المنتج</span></h5>
+          <a href="#worlds"><span class="l-en">For Senders</span><span class="l-ar">للمُرسِلين</span></a>
+          <a href="#worlds"><span class="l-en">For Captains</span><span class="l-ar">للكباتن</span></a>
+          <a href="#fleet"><span class="l-en">Fleet Classes</span><span class="l-ar">فئات الأسطول</span></a>
+          <a href="#billing"><span class="l-en">Billing</span><span class="l-ar">الفوترة</span></a>
+        </div>
+        <div>
+          <h5><span class="l-en">Get It</span><span class="l-ar">احصل عليه</span></h5>
+          <a href="https://github.com/mhammedkh20/jedex-express/releases/download/v1.0.0/JEDEX-Express-v1.0.0.apk"><span class="l-en">Download APK</span><span class="l-ar">تحميل APK</span></a>
+          <a href="#download"><span class="l-en">Install Notes</span><span class="l-ar">ملاحظات التثبيت</span></a>
+          <a href="#coverage"><span class="l-en">Coverage</span><span class="l-ar">التغطية</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bot">
+      <span>© <span class="mono">2026</span> JEDEX Express · <span class="l-en">All rights reserved</span><span class="l-ar">جميع الحقوق محفوظة</span></span>
+      <span dir="ltr" class="mono">v1.0.0 · build 1 · Flutter</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════ LIGHTBOX ══════════════════ -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <img id="lbImg" src="" alt="">
+  <div class="cap"><b id="lbTitle"></b><span id="lbIdx" dir="ltr" class="mono"></span></div>
+  <button class="close" onclick="closeLb()" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <button class="prev" onclick="step(-1)" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="next" onclick="step(1)" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script>
+/* ============================================================
+   SCREEN INDEX — every capture, labelled in both languages
+   ============================================================ */
+const SHOTS = [
+  [1,  "Splash",                    "شاشة البداية"],
+  [2,  "Onboarding · Speed & Accuracy", "تعريف · السرعة والدقة"],
+  [3,  "Onboarding · Delivery Anywhere","تعريف · التوصيل لكل مكان"],
+  [4,  "Onboarding · Protection & Safety","تعريف · الحماية والأمان"],
+  [5,  "Register New Account",      "إنشاء حساب جديد"],
+  [6,  "WhatsApp Verification Code","رمز التحقق عبر واتساب"],
+  [7,  "Create Password",           "إنشاء كلمة المرور"],
+  [8,  "Order List · New",          "قائمة الطلبات · الجديدة"],
+  [9,  "Order Detail · Awaiting Accept","تفاصيل الطلب · بانتظار القبول"],
+  [10, "Order List · Waiting Pick Up","قائمة الطلبات · بانتظار الاستلام"],
+  [11, "Order Detail · Captain Assigned","تفاصيل الطلب · تعيين الكابتن"],
+  [12, "Live Route Map",            "خريطة المسار المباشرة"],
+  [13, "Order List · Delivered",    "قائمة الطلبات · تم التسليم"],
+  [14, "Three-Axis Rating",         "التقييم الثلاثي"],
+  [15, "New Order · Shipment Builder","طلب جديد · تجهيز الشحنة"],
+  [16, "Shipper Information",       "بيانات المُرسِل"],
+  [17, "Select Vehicle Type",       "اختيار نوع المركبة"],
+  [18, "Online Payment",            "الدفع الإلكتروني"],
+  [19, "Confirmed + Waybill",       "التأكيد وبوليصة الشحن"],
+  [20, "Messages",                  "الرسائل"],
+  [21, "Chat · Voice Notes",        "المحادثة · الرسائل الصوتية"],
+  [22, "Profile",                   "الملف الشخصي"],
+  [23, "Invoice List",              "قائمة الفواتير"],
+  [24, "Invoice Data · Commercial", "بيانات الفاتورة · منشأة"],
+  [25, "Invoice Data · Individual", "بيانات الفاتورة · فرد"],
+  [26, "Profile · Join Captain",    "الملف · انضم كابتن"],
+  [27, "Choose Account Type",       "اختيار نوع الحساب"],
+  [28, "Company Information",       "بيانات الشركة"],
+  [29, "Company Documents",         "مستندات الشركة"],
+  [30, "Fleet Selection",           "اختيار الأسطول"],
+  [31, "Country & Terms",           "الدولة والشروط"],
+  [32, "Application Under Review",  "الطلب قيد المراجعة"]
+];
+
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function setLang(l){
+  const h = document.documentElement;
+  h.lang = l;
+  h.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('btn-en').classList.toggle('on', l === 'en');
+  document.getElementById('btn-ar').classList.toggle('on', l === 'ar');
+  try{ localStorage.setItem('jedex-lang', l); }catch(e){}
+  movePill();
+  if (lbOpen) paintLb();
+}
+try{
+  const saved = localStorage.getItem('jedex-lang');
+  if (saved === 'ar') setLang('ar');
+}catch(e){}
+
+/* ============================================================
+   BUILD GALLERY + MARQUEES
+   ============================================================ */
+(function buildGallery(){
+  const grid = document.getElementById('gridAll');
+  grid.innerHTML = SHOTS.map(([n, en, ar]) => `
+    <figure>
+      <img src="screenshots/${n}.png" alt="${en}" loading="lazy" decoding="async" data-i="${n}">
+      <figcaption><i>${String(n).padStart(2,'0')}</i><span class="l-en">${en}</span><span class="l-ar">${ar}</span></figcaption>
+    </figure>`).join('');
+
+  const half = Math.ceil(SHOTS.length / 2);
+  const rowA = SHOTS.slice(0, half), rowB = SHOTS.slice(half);
+  const strip = rows => rows.map(([n, en]) =>
+    `<img src="screenshots/${n}.png" alt="${en}" loading="lazy" decoding="async" data-i="${n}">`).join('');
+  // duplicated once so the -50% translate loops seamlessly
+  document.getElementById('mq1').innerHTML = strip(rowA) + strip(rowA);
+  document.getElementById('mq2').innerHTML = strip(rowB) + strip(rowB);
+})();
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+(function buildTicker(){
+  const words = [
+    ['Waiting Pick Up','بانتظار الاستلام'],['Delivered','تم التسليم'],['Task Center','مركز المهام'],
+    ['Scan to Pick Up','امسح للاستلام'],['E-Invoice','فاتورة إلكترونية'],['Live Tracking','تتبّع مباشر'],
+    ['Settlement','التسوية'],['Cold Dina','دينا مبرّدة'],['Mada · Visa · STC Pay','مدى · فيزا · STC Pay'],
+    ['6 Gulf Markets','٦ أسواق خليجية'],['Voice Notes','رسائل صوتية'],['Gold Captain','كابتن ذهبي']
+  ];
+  const html = words.map(([en, ar]) =>
+    `<span><span class="l-en">${en}</span><span class="l-ar">${ar}</span></span>`).join('');
+  document.getElementById('ticker').innerHTML = html + html;
+})();
+
+/* ============================================================
+   NAV + SCROLL PROGRESS
+   ============================================================ */
+const nav = document.getElementById('nav'), bar = document.getElementById('bar');
+function onScroll(){
+  const y = window.scrollY;
+  nav.classList.toggle('stuck', y > 40);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+
+  // journey route fill
+  const wrap = document.getElementById('routeWrap');
+  const fill = document.getElementById('routeFill');
+  if (wrap && fill){
+    const r = wrap.getBoundingClientRect();
+    const anchor = window.innerHeight * 0.55;
+    const p = Math.min(1, Math.max(0, (anchor - r.top) / r.height));
+    fill.style.height = (p * 100) + '%';
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ============================================================
+   HERO SPOTLIGHT
+   ============================================================ */
+const hero = document.querySelector('.hero');
+hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect();
+  hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+  hero.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+});
+
+/* ============================================================
+   REVEAL + COUNTERS
+   ============================================================ */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    io.unobserve(en.target);
+  });
+}, {threshold: .12, rootMargin: '0px 0px -60px 0px'});
+document.querySelectorAll('.rv').forEach((el, i) => {
+  el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms';
+  io.observe(el);
+});
+
+const ioStop = new IntersectionObserver((entries) => {
+  entries.forEach(en => en.target.classList.toggle('in', en.isIntersecting));
+}, {threshold: .18});
+document.querySelectorAll('.stop').forEach(el => ioStop.observe(el));
+
+const ioCount = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.count;
+    let t0 = null;
+    const tick = ts => {
+      if (!t0) t0 = ts;
+      const p = Math.min(1, (ts - t0) / 1100);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    ioCount.unobserve(el);
+  });
+}, {threshold: .5});
+document.querySelectorAll('[data-count]').forEach(el => ioCount.observe(el));
+
+/* ============================================================
+   ROLE SWITCHER
+   ============================================================ */
+const switcher = document.getElementById('switcher');
+const pill = document.getElementById('pill');
+function movePill(){
+  const active = switcher.querySelector('button.on');
+  if (!active) return;
+  // offsetLeft is physical, so drive the pill with physical `left`
+  // — inset-inline-start would flip the wrong way under RTL.
+  pill.style.width = active.offsetWidth + 'px';
+  pill.style.left = (active.offsetLeft - switcher.clientLeft) + 'px';
+}
+switcher.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => {
+    switcher.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    movePill();
+    document.querySelectorAll('.world').forEach(w =>
+      w.classList.toggle('on', w.dataset.world === b.dataset.w));
+  });
+});
+window.addEventListener('load', movePill);
+window.addEventListener('resize', movePill);
+movePill();
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+const lbTitle = document.getElementById('lbTitle'), lbIdx = document.getElementById('lbIdx');
+let cur = 1, lbOpen = false;
+
+function paintLb(){
+  const row = SHOTS.find(s => s[0] === cur) || SHOTS[0];
+  lbImg.src = `screenshots/${row[0]}.png`;
+  lbImg.alt = row[1];
+  lbTitle.textContent = (document.documentElement.lang === 'ar') ? row[2] : row[1];
+  lbIdx.textContent = `${String(row[0]).padStart(2,'0')} / ${SHOTS.length}`;
+}
+function openLb(n){
+  cur = n; lbOpen = true;
+  paintLb();
+  lb.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(){
+  lbOpen = false;
+  lb.classList.remove('on');
+  document.body.style.overflow = '';
+}
+function step(d){
+  const i = SHOTS.findIndex(s => s[0] === cur);
+  cur = SHOTS[(i + d + SHOTS.length) % SHOTS.length][0];
+  paintLb();
+}
+
+document.addEventListener('click', e => {
+  const img = e.target.closest('.shots img, .rail img, .m-track img, .grid-all img, .cluster img');
+  if (img){
+    const n = img.dataset.i
+      ? +img.dataset.i
+      : +((img.getAttribute('src').match(/screenshots\/(\d+)\.png/) || [])[1]);
+    if (n) openLb(n);
+  }
+});
+lb.addEventListener('click', e => { if (e.target === lb || e.target === lbImg) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lbOpen) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowRight') step(document.documentElement.dir === 'rtl' ? -1 : 1);
+  if (e.key === 'ArrowLeft')  step(document.documentElement.dir === 'rtl' ? 1 : -1);
+});
+</script>
+</body>
+</html>
